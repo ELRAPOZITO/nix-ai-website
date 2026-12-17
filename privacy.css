@@ -263,8 +263,21 @@ footer.site-footer{
 }
 
 @media(max-width:600px){
-  .pill{height:38px;padding:0 15px;font-size:13.5px}
+  .topbar{padding:16px var(--pad) 8px;gap:10px;flex-wrap:nowrap}
+  .brand-row{gap:8px;min-width:0}
+  .topbar .publisher-badge{display:none}
+  .logo{font-size:17.5px;gap:6px}
+  .publisher-badge{font-size:10.5px;padding:4px 9px}
+  .topbar .pill{height:35px;padding:0 13px;font-size:13px;flex:none}
+  header.privacy-hero,section.policy-card{border-radius:20px;padding:20px 18px}
+  nav.lang-nav{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+  nav.lang-nav .pill{width:100%;height:42px;padding:0 12px;font-size:13.5px}
+  nav.lang-nav a:nth-child(n+3){grid-column:1 / -1}
   section.policy-card p,section.policy-card li{font-size:15px}
+  .footer-inner{justify-content:center;text-align:center}
+  .footer-meta{justify-items:center}
+  .footer-links{justify-content:center;gap:8px 10px}
+  .footer-links a{padding:6px 12px;border-radius:999px;background:#ffffff0a;border:1px solid #e2def61f;font-size:13px}
 }
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){
   .nix-cursor,.nix-cursor-ripple{display:none!important}
