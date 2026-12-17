@@ -13,7 +13,7 @@
 const TEXT_SELECTOR = 'input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), textarea, [contenteditable="true"]';
 const NIX_SELECTOR = '.pet.nix, [data-choose="nix"], [data-persona="ai"], .expr-slot-nix, .is-nix, #assistentes[data-who="nix"] .na-face';
 const AMBER_SELECTOR = '.pet.amber, [data-choose="amber"], [data-persona="amber"], .expr-slot-amber, .is-amber, #assistentes[data-who="amber"] .na-face';
-const INTERACTIVE_SELECTOR = 'a, button, summary, label, select, [role="button"], .expr-card, .duo-swatch, .duo-swatch-custom, .link-tile, input[type="range"], input[type="checkbox"], input[type="color"]';
+const INTERACTIVE_SELECTOR = 'a, button, summary, label, select, [role="button"], .expr-card, .duo-swatch, .duo-swatch-custom, .link-tile, .nix-scrollbar, .nix-scrollbar-thumb, input[type="range"], input[type="checkbox"], input[type="color"]';
 
 export function mountCustomCursor() {
   const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
