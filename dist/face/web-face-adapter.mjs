@@ -54,7 +54,12 @@ export {
   MICRO_REACTION_META,
 };
 
-const AMBER_ORGANIC_PALETTE = resolveOrganicFacePalette();
+const AMBER_PINK_COLORS = ['#fff7fc', '#ffd8eb', '#ffadc7', '#e06c9f', '#ff9ec6'];
+const AMBER_ORGANIC_PALETTE = {
+  ...resolveOrganicFacePalette('custom', '#FFADC7'),
+  gradStart: '#FFF7FC',
+  gradEnd: '#FFADC7',
+};
 const NIX_LAVENDER_PALETTE = {
   ...resolveOrganicFacePalette('custom', '#CEAEF6'),
   gradStart: '#F9F2FF',
@@ -64,6 +69,17 @@ const ONLINE_BLUE_PALETTE = resolveOnlineAwarenessPalette('#E0F6FF', '#97D3FF');
 const EXECUTION_GREEN_PALETTE = resolveOnlineAwarenessPalette('#E0FFE8', '#8DE8A7');
 
 const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+
+function mixHexColor(from, to, progress) {
+  if (progress <= 0 || !to) return from;
+  if (progress >= 1) return to;
+  const ch = [1, 3, 5].map((idx) => {
+    const a = Number.parseInt(from.slice(idx, idx + 2), 16);
+    const b = Number.parseInt(to.slice(idx, idx + 2), 16);
+    return Math.round(a + (b - a) * progress).toString(16).padStart(2, '0');
+  });
+  return '#' + ch.join('');
+}
 
 /**
  * Cria uma instância totalmente independente do motor facial oficial para um `<canvas>`.
@@ -298,7 +314,17 @@ export function createOfficialFaceController(canvas, options = {}) {
         { fitToContainer: true }
       );
     } else {
-      drawFaceArt(ctx, { width: frameWidth, height: frameHeight }, pose, {
+      // Aplica a paleta rosa pastel oficial da Amber via canal nativo `tint` de drawFaceArt,
+      // preservando a transição suave para tints contextuais da Micro-IA (web_search, coding_focus, etc.)
+      let renderPose = pose;
+      if (persona === 'amber') {
+        const hasReactionTint = Boolean(pose.tint && pose.tintMix > 0.005);
+        const blendedTint = hasReactionTint
+          ? AMBER_PINK_COLORS.map((hex, i) => mixHexColor(hex, pose.tint[i] ?? hex, pose.tintMix))
+          : AMBER_PINK_COLORS;
+        renderPose = { ...pose, tint: blendedTint, tintMix: 1 };
+      }
+      drawFaceArt(ctx, { width: frameWidth, height: frameHeight }, renderPose, {
         eyeScale: config.eyeScale,
         glowIntensity: config.glowIntensity,
         aiMix,

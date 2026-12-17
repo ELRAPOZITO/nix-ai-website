@@ -116,7 +116,7 @@ export function mountHero({ onReactionChange } = {}) {
       particle.textContent = glyphs[i % glyphs.length];
       const x = b.left - h.left + b.width * (0.17 + Math.random() * 0.66);
       const y = b.top - h.top + b.height * (0.21 + Math.random() * 0.3);
-      const tint = p.persona === 'amber' ? (i % 2 === 0 ? '#ffaccf' : '#ffe999') : '#dfd3ff';
+      const tint = p.persona === 'amber' ? (i % 2 === 0 ? '#ffaccf' : '#ffd8eb') : '#dfd3ff';
       particle.style.cssText = `left:${x}px;top:${y}px;--tint:${tint};font-size:${13 + Math.random() * 16}px`;
       particlesRoot.appendChild(particle);
       const v = (Math.random() - 0.5) * 160;
