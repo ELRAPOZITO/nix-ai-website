@@ -309,8 +309,16 @@ h2{font-size:clamp(34px,4.2vw,58px);line-height:1.13}
   padding:6px 14px;border-radius:999px;margin-bottom:16px;
   background:#c6b5ff22;color:#dfd4ff;border:1px solid #c6b5ff4d;
 }
+.dl-badge.is-store{background:#97d3ff22;color:#cfeaff;border-color:#97d3ff59}
 .dl-badge.is-preview{background:#ffe7741a;color:#ffe999;border-color:#ffe7744d}
 .dl-card{text-align:left;justify-content:space-between}
+.dl-featured{
+  background:radial-gradient(ellipse at 90% 10%,#97d3ff21,transparent 52%),radial-gradient(ellipse at 8% 95%,#ffbad71a,transparent 50%),var(--card-bg);
+  border-color:#b7d9ff4d;
+  gap:16px;
+}
+.dl-featured-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding-top:6px;border-top:1px solid #e2def61a}
+.dl-featured-foot .dl-actions{margin-top:0}
 .dl-size{font-size:13px;color:#b8b2d6;font-weight:600}
 .dl-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
 .dl-actions .pill{height:44px;padding:0 20px;font-size:14.5px}

@@ -121,10 +121,11 @@ test("Micro-IA embutida classifica reações localmente e catálogo reflete apen
   assert.ok(ALL_STUDIO_CARDS.length >= 30);
 });
 
-test("dist/index.html respeita CSP estrita (sem scripts ou handlers inline) e preserva licenças", async () => {
+test("dist/index.html respeita CSP estrita (sem scripts ou handlers inline), inclui link oficial da Microsoft Store e preserva licenças", async () => {
   const html = await fs.readFile(new URL("../dist/index.html", import.meta.url), "utf8");
   assert.doesNotMatch(html, /\sonclick\s*=/i, "HTML não deve ter handlers inline bloqueados pela CSP");
   assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/i, "HTML não deve conter <script> inline");
+  assert.match(html, /https:\/\/apps\.microsoft\.com\/detail\/9nkkg6bsmd4k/, "Deve conter o link oficial verificado da Microsoft Store");
   const gpl = await fs.readFile(new URL("../dist/LICENSE.txt", import.meta.url), "utf8");
   assert.match(gpl, /GNU GENERAL PUBLIC LICENSE/);
   const ofl = await fs.readFile(new URL("../dist/fonts/OFL.txt", import.meta.url), "utf8");

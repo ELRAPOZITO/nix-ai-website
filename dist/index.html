@@ -46,6 +46,7 @@
     <symbol id="terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol>
     <symbol id="audio-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
     <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.9c0-1.1-.4-1.7-.9-2.1 3-.3 6.2-1.5 6.2-6.8 0-1.5-.5-2.7-1.4-3.6.2-.4.6-1.8-.2-3.6 0 0-1.1-.4-3.7 1.4a13 13 0 0 0-6.7 0C5.7 1.6 4.6 2 4.6 2c-.8 1.8-.4 3.2-.2 3.6A5.2 5.2 0 0 0 3 9.2c0 5.3 3.2 6.5 6.2 6.8-.5.4-.9 1.2-.9 2.1V22"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></symbol>
     <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></symbol>
   </defs>
 </svg>
@@ -439,9 +440,9 @@
         <p data-text="codeItem2Text">Escolha entre Somente leitura, Assistido, Autônomo no workspace ou Avançado. Nada sai do computador sem consentimento explícito.</p>
       </article>
       <article class="glass-card">
-        <div class="card-icon is-rose"><svg class="icon"><use href="#spark"/></svg></div>
-        <h3 data-text="codeItem3Title">Estado atual transparente</h3>
-        <p data-text="codeItem3Text">O NIX Code e a edição Windows estão em desenvolvimento ativo com prévias públicas no GitHub; recursos experimentais permanecem identificados como prévia.</p>
+        <div class="card-icon is-rose"><svg class="icon"><use href="#windows"/></svg></div>
+        <h3 data-text="codeItem3Title">Disponível na Microsoft Store</h3>
+        <p data-text="codeItem3Text">Integrado oficialmente ao Nix Amber BETA para Windows 10 e 11 x64 na Microsoft Store (NIX LABS), gratuito e sob licença GNU GPL-3.0.</p>
       </article>
     </div>
   </div>
@@ -477,13 +478,30 @@
 <section class="band band-glow-purple" id="downloads" aria-labelledby="dl-heading">
   <div class="container">
     <div class="section-head">
-      <div class="eyebrow"><svg class="icon"><use href="#download"/></svg><span data-text="dlEyebrow">Releases verificadas no GitHub</span></div>
+      <div class="eyebrow"><svg class="icon"><use href="#download"/></svg><span data-text="dlEyebrow">Lojas e releases verificadas</span></div>
       <h2 id="dl-heading" data-text="dlTitle">Downloads</h2>
-      <p data-text="dlLead">Baixe diretamente das releases públicas oficiais no GitHub. Versões de teste estão claramente sinalizadas como pré-release.</p>
+      <p data-text="dlLead">Baixe o Nix Amber BETA diretamente na Microsoft Store para Windows ou as edições oficiais para Android no GitHub Releases.</p>
     </div>
 
     <div class="dl-group">
-      <span class="dl-badge" data-text="dlStableBadge">Lançamento Principal · Public Beta</span>
+      <span class="dl-badge is-store" data-text="dlStoreBadge">Windows 10 / 11 · Microsoft Store Oficial</span>
+      <article class="glass-card dl-card dl-featured">
+        <div>
+          <h3 data-text="dlMsStoreTitle">Nix Amber BETA — Microsoft Store Edition (Windows x64)</h3>
+          <p data-text="dlMsStoreText">Aplicativo oficial publicado pela NIX LABS na Microsoft Store. Inclui NIX e Amber com motores faciais oficiais, Micro-IA embutida, recomendador de modelos GGUF por hardware (CPU e GPU Vulkan) e módulo NIX Code integrado.</p>
+        </div>
+        <div class="dl-featured-foot">
+          <small class="dl-size" data-text="dlMsStoreMeta">Windows 10 / 11 (x64) · Gratuito · Atualizações pela Microsoft Store · GNU GPL-3.0</small>
+          <div class="dl-actions">
+            <a class="pill primary" id="ms-store" href="https://apps.microsoft.com/detail/9nkkg6bsmd4k" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#windows"/></svg><span data-text="dlMsStoreBtn">Baixar na Microsoft Store</span></a>
+            <a class="pill glass" href="./privacy/index.html" data-text="dlMsStorePrivacy">Política de Privacidade</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="dl-group">
+      <span class="dl-badge" data-text="dlStableBadge">Android ARM64 · Lançamento Principal (Public Beta)</span>
       <div class="cards-grid">
         <article class="glass-card dl-card">
           <div>
@@ -572,6 +590,10 @@
       <p>Não para modelos locais. Depois de importar ou baixar um modelo GGUF compatível, você conversa 100% offline. A Micro-IA facial embutida também funciona offline desde o primeiro segundo. Internet é necessária apenas para downloads de modelos, pesquisa na web ou provedores opcionais em nuvem.</p>
     </details>
     <details>
+      <summary>Como baixar no Windows?</summary>
+      <p>O Nix Amber BETA (publicado pela NIX LABS) está disponível gratuitamente na Microsoft Store oficial para Windows 10 e Windows 11 (x64) com atualizações automáticas. Quem preferir também encontra os pacotes standalone/portátil nas prévias do GitHub Releases.</p>
+    </details>
+    <details>
       <summary>Qual versão Android devo instalar?</summary>
       <p>No lançamento principal v1.20.0, escolha a Edição NPU se o aparelho tiver Qualcomm Hexagon HTP v73 (como Galaxy S23 Ultra / Snapdragon 8 Gen 2) ou a Edição Universal para todos os demais Android ARM64. Já a pré-release 1.21.0 Beta 1 reúne tudo em um único APK de teste que instala ao lado da v1.20.0.</p>
     </details>
@@ -641,9 +663,10 @@
     <h2 data-text="modalTitle">Leve a dupla com você</h2>
     <p data-text="modalDesc">Escolha o lançamento principal estável para Android ou teste as prévias públicas oficiais no GitHub.</p>
     <div class="modal-btns">
-      <a class="pill primary" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-Universal-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg>Android v1.20.0 Universal · 742 MB</a>
+      <a class="pill primary" href="https://apps.microsoft.com/detail/9nkkg6bsmd4k" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#windows"/></svg><span data-text="modalStoreBtn">Windows · Microsoft Store (Nix Amber BETA)</span></a>
+      <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-Universal-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg>Android v1.20.0 Universal · 742 MB</a>
       <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-NPU-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg>Android v1.20.0 NPU · 698 MB</a>
-      <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.21.0-beta.1/NIX-Amber-1.21.0-arm64.apk" target="_blank" rel="noopener noreferrer">Pré-release 1.21.0 Beta 1 · 522 MB</a>
+      <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.21.0-beta.1/NIX-Amber-1.21.0-arm64.apk" target="_blank" rel="noopener noreferrer">Android Pré-release 1.21.0 Beta 1 · 522 MB</a>
     </div>
     <p class="fine" data-text="modalFine">Todos os arquivos oficiais são hospedados diretamente no GitHub Releases com verificação SHA-256.</p>
     <a class="text-link" href="#downloads" id="modal-all-downloads">Ver todas as plataformas e Windows Preview ↓</a>
