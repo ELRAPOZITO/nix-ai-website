@@ -49,10 +49,10 @@ h1,h2,h3,.logo{font-family:var(--font);font-weight:700;letter-spacing:0}
 .logo svg{width:2em;height:1.3em}
 .brand-name{display:inline-flex;align-items:baseline;gap:.22em}
 .brand-and{color:#ffffff}
-.brand-nix,.purple{padding-inline:.045em;margin-inline:-.045em;display:inline-block;color:#9cd4ff}
+.brand-nix,.purple{padding-inline:.045em;margin-inline:-.045em;display:inline-block;color:#dec4fa}
 .brand-amber,.pink{padding-inline:.045em;margin-inline:-.045em;display:inline-block;color:#ffc1d9}
 @supports (-webkit-background-clip:text){
-  .brand-nix,.purple{background:linear-gradient(#eef8ff 4%,#a8daff 48%,#74b5ff 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand-nix,.purple{background:linear-gradient(#f9f2ff 0%,#ead8fc 48%,#ceaef6 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
   .brand-amber,.pink{background:linear-gradient(#fff2fa 4%,#ffcce0 43%,#ff9ac6 98%);-webkit-background-clip:text;background-clip:text;color:transparent}
 }
 
