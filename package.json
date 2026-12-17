@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "sync-faces": "node scripts/build-official-faces.mjs",
     "test": "node --test"
   }
 }

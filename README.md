@@ -1,46 +1,45 @@
-# Site oficial do NIX.AI
+# Site oficial do NIX & Amber (V2 — Motores Faciais Oficiais)
 
-Página estática em inglês e português brasileiro. A edição exibida é a release pública mais recente que inclui os dois APKs assinados. A interface e o rosto partem do HTML aprovado por Maicon. O motor web usa a geometria SVG e as molas do HTML. As curvas do Cool Charm vêm da referência V2. A demonstração funciona no navegador e os modelos de IA rodam no aplicativo Android.
+Site estático bilíngue (PT-BR / EN) compatível com Cloudflare Pages e GitHub Pages (`dist/`), combinando a direção artística e experiência cinematográfica do `NIX-Amber-Site.html` com os **motores faciais oficiais** dos aplicativos NIX e NIX Amber (`feature/microsoft-store-edition`).
 
 ## Executar localmente
 
 Na raiz do repositório, execute:
 
 ```sh
-python3 -m http.server 4175 --bind 127.0.0.1 --directory dist
+python -m http.server 4175 --bind 127.0.0.1 --directory dist
 ```
 
-Abra [a prévia local](http://127.0.0.1:4175/). Sirva os arquivos por HTTP para carregar os módulos JavaScript.
+Abra [a prévia local](http://127.0.0.1:4175/). Sirva por HTTP local para carregar os módulos ES (`dist/face/*.mjs` e `dist/js/*.mjs`).
 
-## Personalizar
+## Arquitetura
 
-| Arquivo | O que contém |
+| Caminho | Descrição |
 | --- | --- |
-| `dist/index.html` | Estrutura, botões, SVG principal, metadados e conteúdo inicial em inglês |
-| `dist/style.css` | Paleta em `:root`, espaçamentos, contornos, comportamento em telas pequenas e movimento reduzido |
-| `dist/site.js` | Traduções, seleção de idioma, botões e dados exibidos da release |
-| `dist/face.js` | Molas, cronograma de piscadas, animação do rosto e controles de reprodução |
-| `dist/accessories.js` e `dist/cool-geometry.js` | Movimento e curvas de mãos e óculos no Kawaii Studio |
-| `dist/assets/` | Ícone, imagem de compartilhamento e galeria em WebP |
+| `dist/index.html` | Estrutura completa das 10 seções (Início, Dupla, Expression Studio, IA Local, NIX Code, Privacidade, Downloads, FAQ, Comunidade e Política de Privacidade) |
+| `dist/style.css` | Direção artística do `NIX-Amber-Site.html`, fontes Fredoka locais e responsividade mobile/desktop |
+| `dist/face/` | Módulos oficiais compilados diretamente de `NIX.AI-um-companheiro-para-seu-desktop` (`amber-expressions.mjs`, `amber-art.mjs`, `amber-hand.mjs`, `amber-micro-ai.mjs`, `activity-face.mjs` e `android/NixOrganicFace.mjs`) + `web-face-adapter.mjs` e `catalog.mjs` |
+| `dist/js/` | Camada visual separada do site: `scenery.mjs`, `audio.mjs`, `hero.mjs`, `studio.mjs` e `site.mjs` |
+| `dist/release.js` | Consulta `releases/latest` no GitHub (com cache de 30 minutos e fallback verificado v1.20.0) |
+| `dist/fonts/` | Fontes Fredoka (`Regular`, `Light`, `Bold`) e licença SIL OFL 1.1 (`OFL.txt`) |
+| `dist/privacy/` | Política de Privacidade oficial bilíngue (PT-BR / EN-US) |
+| `scripts/build-official-faces.mjs` | Reexecuta o `Face/build.mjs` oficial (`stripTypeScriptTypes`) e sincroniza os módulos oficiais para `dist/face/` |
+| `tests/site.test.mjs` | Testes automatizados (`node --test`) cobrindo releases, motores oficiais, regra da mãozinha, Micro-IA, CSP e licenças |
 
-Ao trocar um texto, atualize as duas traduções em `dist/site.js`. Atualize também o conteúdo inicial em inglês quando estiver visível antes de o JavaScript carregar. Para adicionar uma imagem, use WebP em tamanho de exibição, indique suas dimensões e traduza o texto alternativo. Identifique capturas reais separadamente das artes promocionais.
+## Sincronizar motores faciais oficiais
 
-## Downloads do aplicativo
+Com o repositório oficial local em `C:\Projects\NIX-Amber` (ou informe `NIX_AMBER_REPO`):
 
-O navegador consulta o endpoint público `releases/latest` do repositório oficial, com cache local de 30 minutos. Só usa releases completas com os dois nomes de APK reconhecidos. Se a API estiver temporariamente inacessível, mantém a última resposta válida ou os links presentes no HTML. Depois de uma publicação Android estável, revise os valores de fallback em `dist/release.js` e os links e metadados no HTML. Os APKs ficam no GitHub Releases.
+```sh
+node scripts/build-official-faces.mjs
+node --test
+```
 
-## Publicar gratuitamente na Cloudflare Pages
+## Publicação estática (Cloudflare Pages / GitHub Pages)
 
-1. No painel da Cloudflare, abra **Workers & Pages → Create application → Pages → Import an existing Git repository**.
-2. Autorize o aplicativo GitHub da Cloudflare para **Only select repositories**, selecionando `ELRAPOZITO/nix-ai-website`.
-3. Use `nix-ai` como nome do projeto, se o painel confirmar a disponibilidade. Escolha a branch `main`, preset **None** e diretório de saída `dist`. Deixe o comando de build vazio.
-4. Use **Save and Deploy**. Confira o HTTPS e teste a página e os dois botões de download sem fazer login.
-5. Se o endereço final for diferente, substitua o domínio nos metadados do `index.html`, no `sitemap.xml` e no `robots.txt` antes de conferir a nova implantação.
+Publique a pasta `dist` como diretório de saída estático (sem comando de build necessário em produção). O arquivo `dist/_headers` aplica CSP estrita (`default-src 'self'`).
 
-[Guia oficial da integração com Git](https://developers.cloudflare.com/pages/get-started/git-integration/) · [Limites da Cloudflare Pages](https://developers.cloudflare.com/pages/platform/limits/)
+## Licenças
 
-## Migrar para outro host estático
-
-Publique a pasta `dist` como raiz estática. No GitHub Pages, publique seu conteúdo por uma branch `gh-pages` ou envie a pasta como artefato de um workflow Pages. Os caminhos relativos funcionam em subdiretórios. O arquivo `_headers` é específico da Cloudflare e pode ser adaptado às regras do host. Ajuste o domínio usado no SEO depois da migração.
-
-O aplicativo e sua licença estão no [repositório oficial do NIX.AI](https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop).
+- Código-fonte do site e motores faciais reaproveitados: **GNU GPL-3.0** ([`LICENSE`](./LICENSE) / [`dist/LICENSE.txt`](./dist/LICENSE.txt)), preservando atribuição ao NIX.AI / NIX Amber e Super-LOOI.
+- Tipografia Fredoka: **SIL Open Font License 1.1** ([`dist/fonts/OFL.txt`](./dist/fonts/OFL.txt)).

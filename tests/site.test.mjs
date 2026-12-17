@@ -1,7 +1,12 @@
 import assert from "node:assert/strict";
+import fs from "node:fs/promises";
 import test from "node:test";
-import { mountFace } from "../dist/face.js";
 import { editionUrl, fallback, parseRelease, refreshRelease } from "../dist/release.js";
+import { amberExpressionIds, amberReactionIds, createAmberExpressionPlayer } from "../dist/face/amber-expressions.mjs";
+import { classifyMicroReaction, MICRO_REACTION_IDS } from "../dist/face/amber-micro-ai.mjs";
+import { NixOrganicFaceEngine, resolveOrganicFacePalette } from "../dist/face/android/nix-organic-face-physics.mjs";
+import { UNIFIED_FACE_GEOMETRY } from "../dist/face/android/nix-unified-face-identity.mjs";
+import { ALL_STUDIO_CARDS, OFFICIAL_EXPRESSION_CARDS, OFFICIAL_REACTION_CARDS } from "../dist/face/catalog.mjs";
 
 function release(version = "1.20.2") {
   return {
@@ -55,48 +60,73 @@ test("busca a release pública, usa cache válido e mantém fallback em falhas",
   assert.equal(rendered, fallback);
 });
 
-test("movimento reduzido apresenta e encerra a piscadinha sem agendar quadros", (t) => {
-  class Element {
-    attributes = new Map();
-    elements = new Map();
-    setAttribute(name, value) { this.attributes.set(name, value); }
-    removeAttribute(name) { this.attributes.delete(name); }
-    querySelector(name) {
-      if (!this.elements.has(name)) this.elements.set(name, new Element());
-      return this.elements.get(name);
-    }
+test("motores faciais oficiais preservam todas as expressões, reações e regra da mãozinha", () => {
+  assert.equal(amberExpressionIds.length, 10);
+  assert.equal(amberReactionIds.length, 14);
+  assert.deepEqual([...amberReactionIds], [...MICRO_REACTION_IDS]);
+
+  // Instâncias totalmente independentes (sem estado compartilhado)
+  const nixPlayer = createAmberExpressionPlayer();
+  const amberPlayer = createAmberExpressionPlayer();
+  nixPlayer.setExpression("happy");
+  amberPlayer.setExpression("wink");
+
+  const nixHappy = nixPlayer.advance(0, true);
+  const amberWink = amberPlayer.advance(0, true);
+  assert.equal(nixHappy.id, "happy");
+  assert.equal(amberWink.id, "wink");
+  assert.equal(nixHappy.hand, 0, "happy não deve exibir mãozinha");
+  assert.equal(amberWink.hand, 1, "wink deve exibir mãozinha oficial");
+
+  // Regra estrita da Seção 10: feliz, risada e tímida não usam mãozinha
+  for (const noHandId of ["happy", "laughing", "shy"]) {
+    amberPlayer.setExpression(noHandId);
+    const frame = amberPlayer.advance(0, true);
+    assert.equal(frame.hand, 0, `${noHandId} não pode exibir mãozinha`);
   }
-  const container = new Element();
-  const capture = {
-    document: {
-      hidden: false,
-      getElementById: (id) => container.querySelector(id),
-      querySelector: (selector) => container.querySelector(selector),
-      addEventListener() {},
-    },
-    IntersectionObserver: class {
-      constructor(callback) { this.callback = callback; }
-      observe(target) { this.callback([{ target, isIntersecting: true }]); }
-    },
-    requestAnimationFrame: () => assert.fail("movimento reduzido não deve agendar quadros"),
-    matchMedia: () => ({ matches: true, addEventListener() {} }),
-  };
-  const saved = new Map();
-  for (const [key, value] of Object.entries(capture)) {
-    saved.set(key, Object.getOwnPropertyDescriptor(globalThis, key));
-    Object.defineProperty(globalThis, key, { value, configurable: true });
-  }
-  t.after(() => {
-    for (const [key, descriptor] of saved) {
-      if (descriptor) Object.defineProperty(globalThis, key, descriptor);
-      else delete globalThis[key];
-    }
-  });
-  const face = mountFace(() => {});
-  face.play("wink", true);
-  assert.equal(container.querySelector("rightEye").attributes.get("height"), 17);
-  assert.equal(container.querySelector("stars").attributes.get("opacity"), 1);
-  face.reset();
-  assert.equal(container.querySelector("rightEye").attributes.get("height"), 100);
-  assert.equal(container.querySelector("stars").attributes.get("opacity"), 0);
+
+  // Reduced motion mantém pose estática sem piscar nem flutuar
+  amberPlayer.setExpression("neutral");
+  const reduced = amberPlayer.advance(0.1, true);
+  assert.equal(reduced.blink, 1);
+  assert.equal(reduced.rise, 0);
+});
+
+test("Organic Face Engine oficial preserva proporções 58x90, Thinking 3.0 e Sleeping Mode", () => {
+  assert.equal(UNIFIED_FACE_GEOMETRY.eyeWidth, 58);
+  assert.equal(UNIFIED_FACE_GEOMETRY.eyeHeight, 90);
+  assert.equal(UNIFIED_FACE_GEOMETRY.eyeCenterDistance, 102);
+  assert.equal(resolveOrganicFacePalette().gradStart, "#FFF8DB");
+
+  const engine = new NixOrganicFaceEngine({ sleepModeEnabled: false });
+  engine.setAgentState("local_thinking");
+  for (let i = 0; i < 90; i++) engine.step(1 / 60);
+  const thinking = engine.step(0);
+  assert.ok(thinking.tongue.out > 0.5);
+  assert.ok(thinking.dotsOpacity > 0.8);
+
+  engine.setAgentState("idle");
+  engine.setSleepPreviewPhase("sleeping");
+  for (let i = 0; i < 60; i++) engine.step(1 / 60);
+  assert.equal(engine.getSnapshot().sleepPhase, "sleeping");
+});
+
+test("Micro-IA embutida classifica reações localmente e catálogo reflete apenas IDs oficiais", () => {
+  const bug = classifyMicroReaction({ text: "Deu erro crítico e bug", mode: "amber" });
+  assert.equal(bug?.id, "bug_dizzy");
+  const heavy = classifyMicroReaction({ text: "Arquivo gigante de 120 GB", mode: "ai" });
+  assert.equal(heavy?.id, "scared_heavy");
+  assert.equal(OFFICIAL_EXPRESSION_CARDS.length, 10);
+  assert.equal(OFFICIAL_REACTION_CARDS.length, 14);
+  assert.ok(ALL_STUDIO_CARDS.length >= 30);
+});
+
+test("dist/index.html respeita CSP estrita (sem scripts ou handlers inline) e preserva licenças", async () => {
+  const html = await fs.readFile(new URL("../dist/index.html", import.meta.url), "utf8");
+  assert.doesNotMatch(html, /\sonclick\s*=/i, "HTML não deve ter handlers inline bloqueados pela CSP");
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)/i, "HTML não deve conter <script> inline");
+  const gpl = await fs.readFile(new URL("../dist/LICENSE.txt", import.meta.url), "utf8");
+  assert.match(gpl, /GNU GENERAL PUBLIC LICENSE/);
+  const ofl = await fs.readFile(new URL("../dist/fonts/OFL.txt", import.meta.url), "utf8");
+  assert.match(ofl, /SIL OPEN FONT LICENSE/);
 });
