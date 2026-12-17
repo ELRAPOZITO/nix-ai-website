@@ -47,7 +47,14 @@ h1,h2,h3,.logo{font-family:var(--font);font-weight:700;letter-spacing:0}
 .navbar{justify-content:space-between;padding-inline:var(--pad);position:relative;z-index:5;height:clamp(82px,10.7svh,116px)}
 .logo{font-size:clamp(22px,1.85vw,31px);gap:10px;line-height:1;white-space:nowrap}
 .logo svg{width:2em;height:1.3em}
-.logo>span>span{color:#d1c8ef}
+.brand-name{display:inline-flex;align-items:baseline;gap:.22em}
+.brand-and{color:#ffffff}
+.brand-nix,.purple{padding-inline:.045em;margin-inline:-.045em;display:inline-block;color:#9cd4ff}
+.brand-amber,.pink{padding-inline:.045em;margin-inline:-.045em;display:inline-block;color:#ffc1d9}
+@supports (-webkit-background-clip:text){
+  .brand-nix,.purple{background:linear-gradient(#eef8ff 4%,#a8daff 48%,#74b5ff 96%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .brand-amber,.pink{background:linear-gradient(#fff2fa 4%,#ffcce0 43%,#ff9ac6 98%);-webkit-background-clip:text;background-clip:text;color:transparent}
+}
 
 nav{gap:clamp(16px,2.1vw,36px);position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}
 nav a{font-size:14.5px;font-weight:500;color:#deddf2;position:relative;line-height:2.4;transition:color .18s}
@@ -72,13 +79,7 @@ nav a[aria-current]:after{position:absolute;content:"";height:2.5px;background:#
 
 .headline{text-align:center;position:absolute;top:calc(var(--unit)*15.4);left:0;width:100%;pointer-events:none}
 h1{font-size:min(10.35vw,calc(var(--unit)*13.15),184px);line-height:1.14;letter-spacing:0;white-space:nowrap;filter:drop-shadow(0 3px 23px #ac8aff21)}
-h1 .and{font-size:.76em;color:#fff9ff;display:inline-block;vertical-align:.055em;margin-inline:-.052em}
-.purple,.pink{padding-inline:.045em;margin-inline:-.045em;display:inline-block;color:#d2c4ff}
-.pink{color:#ffc1d9}
-@supports (-webkit-background-clip:text){
-  .purple,.pink{background:linear-gradient(#f7f3ff 3%,#d7caff 47%,#b3a1ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .pink{background-image:linear-gradient(#fff2fa 4%,#ffcce0 43%,#ff9ac6 98%)}
-}
+h1 .and{font-size:.76em;color:#ffffff;display:inline-block;vertical-align:.055em;margin-inline:-.052em}
 .headline p{font-size:clamp(18px,2.4svh,30px);line-height:1.5;margin-top:calc(var(--unit)*.9);color:#ebebff;font-weight:400;letter-spacing:.002em;text-shadow:0 2px 14px #09001980}
 
 /* Duo + Visor com motores faciais oficiais */
