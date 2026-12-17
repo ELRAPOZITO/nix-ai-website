@@ -285,8 +285,12 @@ const studio = mountExpressionStudio({ getLocale: () => language });
 
 function applyLocale() {
   document.documentElement.lang = language;
-  const select = $('#locale');
-  if (select) select.value = language;
+  const localeBtn = $('#locale');
+  if (localeBtn) {
+    localeBtn.textContent = language === 'en' ? 'EN' : 'PT-BR';
+    localeBtn.title = language === 'en' ? 'Mudar para Português (BR)' : 'Switch to English';
+    localeBtn.setAttribute('aria-label', localeBtn.title);
+  }
   document.title = t('title');
   const desc = document.querySelector('meta[name="description"]');
   if (desc) desc.content = t('description');
@@ -307,10 +311,8 @@ function applyLocale() {
   drawRelease();
 }
 
-$('#locale')?.addEventListener('change', (e) => {
-  const next = e.target.value;
-  if (!Object.hasOwn(STRINGS, next)) return;
-  language = next;
+$('#locale')?.addEventListener('click', () => {
+  language = language === 'pt-BR' ? 'en' : 'pt-BR';
   try {
     localStorage.setItem('nix-site-locale', language);
   } catch {}

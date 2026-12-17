@@ -55,17 +55,12 @@ nav a[aria-current],nav a:hover,footer a:hover{color:#fff}
 nav a[aria-current]:after{position:absolute;content:"";height:2.5px;background:#c8aeff;bottom:0;left:16%;right:16%;border-radius:5px;box-shadow:0 0 12px #c4a6ffb5}
 
 .header-end{gap:10px}
-.locale-select{
-  appearance:none;border:1px solid #eeeaff40;background:#16132fc9;color:#f4f2ff;
-  border-radius:40px;height:40px;padding:0 14px;font:600 13px var(--font);cursor:pointer;
-  backdrop-filter:blur(16px);transition:border-color .2s,background-color .2s
-}
-.locale-select:hover{border-color:#ffffff75;background:#231e46db}
 
 .pill{gap:10px;border-radius:40px;padding:0 26px;height:54px;line-height:1.2;font-weight:600;letter-spacing:-.01em;font-size:16px;white-space:nowrap;transition:box-shadow .22s,transform .22s,background-color .22s,border-color .22s}
 .download,.glass,#audio,.close{border:1px solid #eeeaff40;background-color:#e3dbff0f;box-shadow:inset 0 1px #fff1,0 5px 26px #04021422;backdrop-filter:blur(16px)}
 .download{height:42px;font-size:14.5px;padding-inline:18px;gap:8px}
 .download .icon{width:17px;height:17px}
+.locale-btn{height:42px;padding:0 16px;font:600 13.5px/1 var(--font);color:#f4f2ff;letter-spacing:.02em}
 .toggle{display:none}
 .primary{background:linear-gradient(115deg,#e3daff 0%,#c9b8ff 90%);color:#1d153b;box-shadow:0 3px 35px #ad86ff33,inset 0 1px #fff9}
 @media(hover:hover){
@@ -427,7 +422,7 @@ dialog::backdrop{background:#060418a6;backdrop-filter:blur(12px)}
   .navbar{height:72px;gap:8px}
   .logo{font-size:17.5px;gap:5px}
   .logo svg{width:30px}
-  .locale-select{height:34px;padding:0 9px;font-size:11.5px}
+  .locale-btn{height:34px;padding:0 11px;font-size:12px}
   .download{height:34px;padding:0 11px;font-size:12.5px;gap:5px}
   .download .icon{width:14px;height:14px}
   .header-end{gap:6px}
@@ -461,7 +456,7 @@ dialog::backdrop{background:#060418a6;backdrop-filter:blur(12px)}
 @media(max-width:375px){
   .logo{font-size:16px}
   .logo svg{width:26px}
-  .locale-select{padding:0 7px;font-size:11px;height:32px}
+  .locale-btn{padding:0 9px;font-size:11px;height:32px}
   .header-end .download{padding-inline:9px;font-size:11.5px;height:32px}
   .hero .actions .pill{padding-inline:10px;font-size:12.5px}
   .headline{top:19.8%}
