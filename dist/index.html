@@ -7,6 +7,7 @@
   <meta name="description" content="Conheça o NIX e a Amber: companheiros de inteligência artificial local-first com os motores faciais oficiais do aplicativo, privacidade e código aberto (GPL-3.0).">
   <title>NIX &amp; Amber — Companheiros de IA locais</title>
   <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./duo-phone.css">
   <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml">
   <link rel="apple-touch-icon" href="./assets/nix-icon.png">
   <link rel="canonical" href="https://nix-ai.pages.dev/">
@@ -273,34 +274,341 @@
   <button type="button" id="audio" aria-label="Ativar som" title="Ativar som" aria-pressed="false"><svg class="icon"><use href="#mute"/></svg></button>
 </section>
 
-<!-- 2. CONHEÇA A DUPLA -->
-<section class="explore" id="assistentes" aria-labelledby="dupla" data-who="nix">
+<!-- 2. CONHEÇA A DUPLA (Com celular Android interativo + personalização de cores ao vivo) -->
+<section class="explore" id="assistentes" aria-labelledby="dupla" data-who="amber" data-orient="vertical">
   <div class="wrap">
     <div class="copy">
       <div class="eyebrow"><svg class="icon"><use href="#spark"/></svg><span data-text="duoEyebrow">Os assistentes</span></div>
       <h2 id="dupla" data-text="duoTitle">Conheça a dupla</h2>
       <div class="choices" role="group" aria-label="Escolha o assistente">
-        <button type="button" data-choose="nix" aria-pressed="true">NIX</button>
-        <button type="button" data-choose="amber" aria-pressed="false">Amber</button>
+        <button type="button" data-choose="nix" aria-pressed="false">NIX</button>
+        <button type="button" data-choose="amber" aria-pressed="true">Amber</button>
       </div>
       <div class="bio" aria-live="polite">
-        <div id="about-nix">
+        <div id="about-nix" hidden>
           <h3 data-text="nixHeadline">Curioso, inteligente e focado.</h3>
           <p data-text="nixBio">O NIX combina olhos retangulares arredondados, física orgânica de molas, Thinking Mode 3.0 e paleta lilás/creme oficial. Conversa offline com modelos locais, abre ferramentas no NIX Code e consulta a web somente quando você autoriza.</p>
         </div>
-        <div id="about-amber" hidden>
+        <div id="about-amber">
           <h3 data-text="amberHeadline">Carinhosa, expressiva e acolhedora.</h3>
           <p data-text="amberBio">A Amber traz olhos rosa pastel com o delineado característico nos cantos superiores, Ambient Glow suave, Micro-IA facial embutida e gestos kawaii originais do aplicativo. Acompanha seu dia a dia, tarefas e código com personalidade viva.</p>
         </div>
       </div>
+
+      <!-- Controles rápidos sincronizados com as Configurações do celular -->
+      <div class="duo-customizer" aria-label="Personalização de cores ao vivo">
+        <div class="duo-cust-head">
+          <span class="duo-cust-title" data-text="duoCustomize">Personalizar cores</span>
+          <div class="duo-cust-pills">
+            <button type="button" class="duo-mini-btn" data-wall-mode="light" aria-pressed="true" data-text="duoWallLight">Luz</button>
+            <button type="button" class="duo-mini-btn" data-wall-mode="silk" aria-pressed="false" data-text="duoWallSilk">Seda</button>
+            <button type="button" class="duo-mini-btn" data-orient="vertical" aria-pressed="true" data-text="duoPortrait">Retrato</button>
+            <button type="button" class="duo-mini-btn" data-orient="horizontal" aria-pressed="false" data-text="duoLandscape">Paisagem</button>
+          </div>
+        </div>
+        <div class="duo-swatch-row" role="group" aria-label="Cor dos olhos">
+          <span class="duo-swatch-label" data-text="duoEyeColor">Cor dos olhos</span>
+          <div class="duo-swatches">
+            <button type="button" class="duo-swatch" data-eye-preset="rose" aria-label="Olhos rosa pastel" aria-pressed="true"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="lilac" aria-label="Olhos lilás" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="gold" aria-label="Olhos dourados" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="blue" aria-label="Olhos azuis" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="mint" aria-label="Olhos menta" aria-pressed="false"></button>
+            <label class="duo-swatch-custom eye-custom-wrap" title="Cor personalizada dos olhos">
+              <input type="color" class="eye-color-input" aria-label="Cor personalizada dos olhos" value="#ffadc7">
+            </label>
+          </div>
+        </div>
+        <div class="duo-swatch-row" id="duo-bg-swatch-row" role="group" aria-label="Cor da luz de fundo">
+          <span class="duo-swatch-label" data-text="duoBgColor">Cor da luz</span>
+          <div class="duo-swatches">
+            <button type="button" class="duo-swatch" data-tint="#f384ac" aria-label="Luz rosa" aria-pressed="true"></button>
+            <button type="button" class="duo-swatch" data-tint="#9c83ff" aria-label="Luz lilás" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-tint="#277aff" aria-label="Luz azul" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-tint="#39bfae" aria-label="Luz menta" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-tint="#eea450" aria-label="Luz dourada" aria-pressed="false"></button>
+            <label class="duo-swatch-custom tint-custom-wrap" title="Cor personalizada da luz de fundo">
+              <input type="color" class="tint-color-input" aria-label="Cor personalizada da luz de fundo" value="#f384ac">
+            </label>
+          </div>
+        </div>
+        <p class="duo-hint" data-text="duoTryHint">Toque no rostinho, abra o chat, a agenda ou toque em ⚙ no aparelho para testar tudo ao vivo.</p>
+      </div>
+
       <a class="pill primary" href="#downloads"><svg class="icon"><use href="#download"/></svg><span data-text="ctaDownloadAndroid">Ver downloads oficiais</span></a>
     </div>
+
     <div class="demo">
       <span class="orbit"></span>
       <span class="orbit two"></span>
-      <div class="phone">
-        <img id="nixScreen" src="./assets/nix-phone.png" width="420" height="860" loading="lazy" decoding="async" alt="Tela do aplicativo com o NIX">
-        <img id="amberScreen" src="./assets/amber-phone.png" width="420" height="860" loading="lazy" decoding="async" alt="Tela do aplicativo com a Amber" hidden>
+      <div id="nix-welcome">
+        <div class="na-stage">
+          <div class="na-phone" data-theme="rose" data-direction="vertical" data-light="on" aria-label="Prévia interativa do NIX Amber no Android">
+            <div class="na-screen">
+              <!-- Papel de parede de seda (visível quando o fundo translúcido é desativado) -->
+              <svg class="na-silk" viewBox="0 0 800 390" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="na-bronze" x1="0" x2=".9" y1=".7" y2=".2">
+                    <stop stop-color="var(--tone-8)"/>
+                    <stop offset=".38" stop-color="var(--tone-32)"/>
+                    <stop offset=".7" stop-color="var(--tone-43)"/>
+                    <stop offset=".94" stop-color="var(--tone-31)"/>
+                    <stop offset="1" stop-color="var(--tone-19)"/>
+                  </linearGradient>
+                  <linearGradient id="na-coil" x1=".25" y1=".15" x2=".65" y2=".96">
+                    <stop stop-color="var(--tone-48)"/>
+                    <stop offset=".1" stop-color="var(--tone-40)"/>
+                    <stop offset=".42" stop-color="var(--tone-35)"/>
+                    <stop offset="1" stop-color="var(--tone-12)"/>
+                  </linearGradient>
+                  <linearGradient id="na-gold" x1=".01" y1=".5" x2=".97" y2=".65">
+                    <stop stop-color="var(--tone-17)"/>
+                    <stop offset=".25" stop-color="var(--tone-36)"/>
+                    <stop offset=".61" stop-color="var(--tone-45)"/>
+                    <stop offset=".91" stop-color="var(--tone-50)"/>
+                    <stop offset="1" stop-color="var(--tone-37)"/>
+                  </linearGradient>
+                  <linearGradient id="na-fold" x1=".42" y1="0" x2=".35" y2="1">
+                    <stop stop-color="var(--tone-49)"/>
+                    <stop offset=".065" stop-color="var(--tone-44)"/>
+                    <stop offset=".28" stop-color="var(--tone-38)"/>
+                    <stop offset=".69" stop-color="var(--tone-26)"/>
+                    <stop offset="1" stop-color="var(--tone-11)"/>
+                  </linearGradient>
+                  <linearGradient id="na-satin" x1=".8" y1=".7" x2=".14" y2=".2">
+                    <stop stop-color="var(--tone-16)"/>
+                    <stop offset=".42" stop-color="var(--tone-28)"/>
+                    <stop offset=".84" stop-color="var(--tone-42)"/>
+                    <stop offset="1" stop-color="var(--tone-57)"/>
+                  </linearGradient>
+                  <linearGradient id="na-hair" x1=".32" y1=".15" x2="1" y2=".85">
+                    <stop stop-color="var(--tone-61)"/>
+                    <stop offset=".48" stop-color="var(--tone-56)" stop-opacity=".45"/>
+                    <stop offset="1" stop-color="var(--tone-46)" stop-opacity=".08"/>
+                  </linearGradient>
+                  <radialGradient id="na-shade" cx=".5" cy=".39" r=".65">
+                    <stop stop-color="var(--tone-5)"/>
+                    <stop offset=".42" stop-color="var(--tone-9)" stop-opacity=".84"/>
+                    <stop offset=".85" stop-color="var(--tone-6)" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="var(--tone-8)" stop-opacity=".36"/>
+                  </radialGradient>
+                </defs>
+                <g stroke="url(#na-hair)" stroke-width=".8">
+                  <path fill="url(#na-bronze)" d="M-42 82C70 46 115 75 160 172S320 339 436 436H-42Z"/>
+                  <path fill="url(#na-satin)" d="M-50 145C21 62 88 72 127 122C47 68 101 277 268 438H-50Z"/>
+                  <path fill="url(#na-gold)" d="M-21 212C16 127 70 95 104 104C49 127 85 282 216 423H-21Z"/>
+                  <path fill="url(#na-coil)" d="M-40 116C103 107 75 286 243 361L334 430H-40Z"/>
+                  <path fill="url(#na-fold)" d="M-40 180C41 130 120 297 203 335S377 352 440 433H-40Z"/>
+                  <path fill="url(#na-satin)" d="M-40 288C67 178 198 199 225 260C155 198 114 370 308 430H-40Z"/>
+                  <path fill="url(#na-bronze)" d="M-60 313C62 272 141 226 181 236C134 242 36 340 89 436H-60Z"/>
+                  <path fill="url(#na-fold)" d="M-42 265C94 346 169 306 239 335S277 385 352 421H-42Z"/>
+                  <path fill="url(#na-bronze)" d="M840 36C716 8 652 63 626 157S529 347 360 415H840Z"/>
+                  <path fill="url(#na-gold)" d="M852 72C614 3 730 260 559 305C659 213 536 23 852 72Z"/>
+                  <path fill="url(#na-coil)" d="M829 60C718 43 708 144 669 202C624 274 501 305 431 414H829Z"/>
+                  <path fill="url(#na-bronze)" d="M865 188C788 79 709 104 667 189C724 116 753 279 567 402H865Z"/>
+                  <path fill="url(#na-satin)" d="M863 214C712 92 734 137 687 242S559 308 453 421H863Z"/>
+                  <path fill="url(#na-fold)" d="M833 128C753 117 732 202 696 258C651 331 565 315 505 420H833Z"/>
+                  <path fill="url(#na-gold)" d="M550 411C588 282 695 183 781 201C678 200 728 397 708 431Z"/>
+                  <path fill="url(#na-bronze)" d="M872 229C742 143 682 255 660 301S602 367 558 413H872Z"/>
+                  <path fill="url(#na-fold)" d="M841 247C691 291 724 164 582 200C513 218 546 324 452 363S340 391 312 419H841Z"/>
+                  <path fill="url(#na-satin)" d="M818 210C729 344 641 205 582 200C688 241 608 372 470 411H818Z"/>
+                  <path fill="url(#na-coil)" d="M817 312C650 217 533 366 374 410H817Z"/>
+                  <path fill="url(#na-bronze)" d="M839 282C696 300 596 383 543 410H839Z"/>
+                </g>
+                <path fill="url(#na-shade)" d="M0 0H800V390H0Z"/>
+              </svg>
+
+              <!-- Fundo translúcido luminoso animado (padrão rosa na Amber) -->
+              <div class="na-light" aria-hidden="true">
+                <div class="na-halo"></div>
+                <div class="na-reflexo"></div>
+              </div>
+              <div class="na-cam" aria-hidden="true"></div>
+
+              <div class="na-app">
+                <header>
+                  <button type="button" data-go="menu" aria-label="Menu" class="na-circle">
+                    <svg data-lucide="menu" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+                  </button>
+                  <button type="button" data-go="choose" class="na-brand" aria-label="NIX Amber, trocar assistente">
+                    <b>Amber</b><span></span><svg data-lucide="chevron-down" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <span class="na-space"></span>
+                  <button type="button" data-go="engine" class="na-engine">
+                    <em></em><span>Local</span><svg data-lucide="chevron-down" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <button type="button" data-go="settings" class="na-circle" aria-label="Configurações">
+                    <svg data-lucide="settings" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </header>
+
+                <div class="na-body">
+                  <div class="na-idle">
+                    <button type="button" class="na-face" aria-label="Amber, trocar expressão" data-go="next">
+                      <canvas id="duo-phone-canvas-amber" class="na-face-canvas" width="320" height="204" aria-hidden="true"></canvas>
+                      <canvas id="duo-phone-canvas-nix" class="na-face-canvas" width="320" height="204" aria-hidden="true" hidden></canvas>
+                    </button>
+                    <div class="na-status" aria-live="polite">Vamos cuidar do seu dia?</div>
+                    <div class="na-wave" hidden aria-label="Exemplo de entrada por voz">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <nav aria-label="Atalhos da Amber">
+                  <button type="button" data-go="chat" aria-label="Conversa">
+                    <svg data-lucide="message-circle" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+                    <span>Conversa</span>
+                  </button>
+                  <button type="button" data-go="agenda" aria-label="Agenda">
+                    <svg data-lucide="calendar-days" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                    <span>Agenda</span>
+                  </button>
+                  <button type="button" data-go="voice" aria-label="Prévia da conversa por voz" aria-pressed="false">
+                    <svg data-lucide="mic" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>
+                    <svg data-lucide="audio-lines" aria-hidden="true" hidden class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                  </button>
+                  <button type="button" data-go="house" aria-label="Casa">
+                    <svg data-lucide="house" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <span>Casa</span>
+                  </button>
+                  <button type="button" data-go="faces" aria-label="Expressões">
+                    <svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+                    <span>Expressões</span>
+                  </button>
+                </nav>
+
+                <!-- Painéis interativos do app -->
+                <div class="na-page" hidden>
+                  <div class="na-pagebar">
+                    <button type="button" data-go="home" class="na-circle" aria-label="Voltar">
+                      <svg data-lucide="arrow-left" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    </button>
+                    <strong></strong>
+                  </div>
+                  <div class="na-content">
+                    <div data-panel="chat" hidden>
+                      <div class="na-thread" aria-live="polite">
+                        <div class="mine" data-sample="true">Amber, o que tenho hoje?</div>
+                        <div class="hers">Às 16h tem revisão do projeto. Depois, seu fim de tarde está livre!</div>
+                      </div>
+                      <form>
+                        <input maxlength="160" placeholder="Mensagem para a Amber" aria-label="Sua mensagem de exemplo" autocomplete="off">
+                        <button aria-label="Enviar exemplo" type="submit">
+                          <svg data-lucide="arrow-up" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                        </button>
+                      </form>
+                    </div>
+
+                    <div data-panel="menu" hidden>
+                      <button type="button" data-go="chat"><svg data-lucide="message-circle" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Conversa</button>
+                      <button type="button" data-go="agenda"><svg data-lucide="calendar-days" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Agenda</button>
+                      <button type="button" data-go="house"><svg data-lucide="house" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Minha casa</button>
+                      <button type="button" data-go="faces"><svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Expressões</button>
+                      <button type="button" data-go="engine"><svg data-lucide="cpu" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>Inteligência</button>
+                      <button type="button" data-go="settings"><svg data-lucide="settings" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/></svg>Configurações</button>
+                    </div>
+
+                    <div data-panel="agenda" hidden>
+                      <div class="na-line"><time>09:00</time><s>Planejar a semana</s><svg data-lucide="check" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+                      <div class="na-line"><time>16:00</time>Revisão do projeto</div>
+                      <div class="na-line"><time>18:00</time>Tempo livre</div>
+                    </div>
+
+                    <div data-panel="house" hidden>
+                      <button type="button" data-appliance aria-pressed="true"><svg data-lucide="lamp" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v6"/><path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z"/><path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/></svg>Luz da sala<small>Ligada</small></button>
+                      <button type="button" data-appliance aria-pressed="false"><svg data-lucide="lightbulb" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Luz do quarto<small>Desligada</small></button>
+                      <button type="button" data-appliance aria-pressed="false"><svg data-lucide="tv" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></svg>TV da sala<small>Desligada</small></button>
+                    </div>
+
+                    <div data-panel="faces" hidden>
+                      <button type="button" data-pose="neutra" aria-pressed="true"><svg data-lucide="meh" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" x2="16" y1="15" y2="15"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Neutra</button>
+                      <button type="button" data-pose="feliz" aria-pressed="false"><svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Feliz</button>
+                      <button type="button" data-pose="piscada" aria-pressed="false"><svg data-lucide="sparkles" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>Piscadinha</button>
+                      <button type="button" data-pose="timida" aria-pressed="false"><svg data-lucide="heart" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>Tímida</button>
+                      <button type="button" data-pose="risada" aria-pressed="false"><svg data-lucide="laugh" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Risada</button>
+                      <button type="button" data-pose="curiosa" aria-pressed="false"><svg data-lucide="search" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Curiosa</button>
+                    </div>
+
+                    <div data-panel="engine" hidden>
+                      <button type="button" data-engine="Local" aria-pressed="true"><svg data-lucide="cpu" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>NIX Local<small>GGUF</small></button>
+                      <button type="button" data-engine="Auto" aria-pressed="false"><svg data-lucide="wand-sparkles" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72"/></svg>Automático</button>
+                      <button type="button" data-engine="Ultra" aria-pressed="false"><svg data-lucide="cloud" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>NIX Ultra<small>Conceito</small></button>
+                    </div>
+
+                    <div data-panel="settings" hidden>
+                      <button type="button" data-go="choose"><svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Assistente<small>Amber</small><svg data-lucide="chevron-right" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                      <div class="na-line na-tints" role="group" aria-label="Cor dos olhos">
+                        <span>Olhos</span>
+                        <div class="na-colors">
+                          <button type="button" data-eye-preset="rose" aria-label="Rosa" aria-pressed="true"></button>
+                          <button type="button" data-eye-preset="lilac" aria-label="Lilás" aria-pressed="false"></button>
+                          <button type="button" data-eye-preset="gold" aria-label="Dourado" aria-pressed="false"></button>
+                          <button type="button" data-eye-preset="blue" aria-label="Azul" aria-pressed="false"></button>
+                          <button type="button" data-eye-preset="mint" aria-label="Menta" aria-pressed="false"></button>
+                          <label class="na-custom eye-custom-wrap"><input type="color" class="eye-color-input" aria-label="Cor personalizada dos olhos" value="#ffadc7"></label>
+                        </div>
+                      </div>
+                      <label class="na-line">Brilho<input type="range" min="0" max="100" value="68" id="na-glow" aria-label="Brilho ambiente"></label>
+                      <label class="na-line">Tamanho<input type="range" min="75" max="120" value="100" id="na-size" aria-label="Tamanho do rosto"></label>
+                      <label class="na-line na-effect">Fundo translúcido<input id="na-wall" role="switch" type="checkbox" checked></label>
+                      <div class="na-line na-tints na-tints-bg" role="group" aria-label="Cor da luz">
+                        <span>Cor da luz</span>
+                        <div class="na-colors">
+                          <button type="button" data-tint="#f384ac" aria-label="Rosa" aria-pressed="true"></button>
+                          <button type="button" data-tint="#9c83ff" aria-label="Lilás" aria-pressed="false"></button>
+                          <button type="button" data-tint="#277aff" aria-label="Azul" aria-pressed="false"></button>
+                          <button type="button" data-tint="#39bfae" aria-label="Menta" aria-pressed="false"></button>
+                          <button type="button" data-tint="#eea450" aria-label="Dourado" aria-pressed="false"></button>
+                          <label class="na-custom tint-custom-wrap"><input type="color" class="tint-color-input" aria-label="Cor personalizada da luz" value="#f384ac"></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Seletor interno de assistente (.na-welcome) -->
+              <div class="na-welcome" hidden>
+                <div class="na-dialog" role="dialog" aria-modal="true" aria-labelledby="nix-greeting" aria-describedby="nix-intro">
+                  <button type="button" data-go="cancel" aria-label="Cancelar troca">
+                    <svg data-lucide="x" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                  <div class="na-intro">
+                    <div class="na-logo" aria-label="NIX">
+                      <svg data-lucide="sparkle" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
+                      <b>NIX</b>
+                      <svg data-lucide="sparkles" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/></svg>
+                    </div>
+                    <h3 id="nix-greeting">Seu assistente</h3>
+                    <p id="nix-intro">Escolha seu assistente. Cada um tem seu visual, cores e jeito de conversar.</p>
+                  </div>
+                  <div class="na-pair" role="group" aria-label="Escolha seu assistente">
+                    <button type="button" data-persona="amber" aria-pressed="true">
+                      <span class="na-tick"><svg data-lucide="check" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="na-mini" aria-hidden="true"><span></span><span></span><em></em></span>
+                      <strong>Amber</strong><small>Doce e divertida</small>
+                    </button>
+                    <button type="button" data-persona="ai" aria-pressed="false">
+                      <span class="na-tick"><svg data-lucide="check" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="na-mini" aria-hidden="true"><span></span><span></span><em></em></span>
+                      <strong>NIX.AI</strong><small>Clássico lilás</small>
+                    </button>
+                  </div>
+                  <div class="na-start">
+                    <button type="button" data-go="begin">
+                      <span aria-live="polite">Continuar com a Amber</span>
+                      <svg data-lucide="arrow-right" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                    <p>Dá pra trocar depois em Configurações.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="na-gesture" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>

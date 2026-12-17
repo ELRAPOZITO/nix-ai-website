@@ -10,6 +10,7 @@
 
 import { editionUrl, fallback, notesUrl, refreshRelease } from '../release.js';
 import { mountHero } from './hero.mjs';
+import { mountDuoPhone } from './duo-phone.mjs';
 import { mountExpressionStudio } from './studio.mjs';
 
 const STRINGS = {
@@ -39,6 +40,14 @@ const STRINGS = {
     nixBio: 'O NIX combina olhos retangulares arredondados, física orgânica de molas, Thinking Mode 3.0 e paleta lilás/creme oficial. Conversa offline com modelos locais, abre ferramentas no NIX Code e consulta a web somente quando você autoriza.',
     amberHeadline: 'Carinhosa, expressiva e acolhedora.',
     amberBio: 'A Amber traz olhos rosa pastel com o delineado característico nos cantos superiores, Ambient Glow suave, Micro-IA facial embutida e gestos kawaii originais do aplicativo. Acompanha seu dia a dia, tarefas e código com personalidade viva.',
+    duoCustomize: 'Personalizar cores',
+    duoWallLight: 'Luz',
+    duoWallSilk: 'Seda',
+    duoPortrait: 'Retrato',
+    duoLandscape: 'Paisagem',
+    duoEyeColor: 'Cor dos olhos',
+    duoBgColor: 'Cor da luz',
+    duoTryHint: 'Toque no rostinho, abra o chat, a agenda ou toque em ⚙ no aparelho para testar tudo ao vivo.',
     ctaDownloadAndroid: 'Ver downloads oficiais',
     studioEyebrow: 'Motores faciais oficiais no navegador',
     studioTitle: 'Expression Studio',
@@ -156,6 +165,14 @@ const STRINGS = {
     nixBio: 'NIX features rounded rectangular eyes, spring-driven organic physics, Thinking Mode 3.0 and the official lavender/cream palette. Chat offline with local models, work in NIX Code and query the web only with your permission.',
     amberHeadline: 'Warm, expressive and caring.',
     amberBio: 'Amber brings pastel pink eyes with her signature outer upper eyeliner, soft Ambient Glow, built-in facial Micro-AI and authentic kawaii gestures straight from the app.',
+    duoCustomize: 'Customize colors',
+    duoWallLight: 'Glow',
+    duoWallSilk: 'Silk',
+    duoPortrait: 'Portrait',
+    duoLandscape: 'Landscape',
+    duoEyeColor: 'Eye color',
+    duoBgColor: 'Ambient light',
+    duoTryHint: 'Tap the face, open chat, schedule or tap ⚙ inside the phone to try everything live.',
     ctaDownloadAndroid: 'View official downloads',
     studioEyebrow: 'Official app face engines in your browser',
     studioTitle: 'Expression Studio',
@@ -296,6 +313,7 @@ function drawRelease() {
 
 const hero = mountHero();
 const studio = mountExpressionStudio({ getLocale: () => language });
+let duoPhone = null;
 
 function applyLocale() {
   document.documentElement.lang = language;
@@ -322,6 +340,7 @@ function applyLocale() {
     unavailable: t('audioUnavailable'),
   });
   studio?.updateLocale();
+  duoPhone?.updateLocale();
   drawRelease();
 }
 
@@ -359,33 +378,43 @@ all('#navigation a').forEach((link) => {
   link.addEventListener('click', () => toggleMenu(false));
 });
 
-// Seletor Conheça a dupla (reaproveitado de NIX-Amber-Site.html)
+// Seletor Conheça a dupla sincronizado com o celular Android interativo
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const explore = $('.explore');
+
+function selectDuoCompanion(who, { fromPhone = false } = {}) {
+  if (!explore) return;
+  const target = who === 'nix' ? 'nix' : 'amber';
+  const changed = explore.dataset.who !== target;
+  explore.dataset.who = target;
+  all('[data-choose]').forEach((item) => item.setAttribute('aria-pressed', String(item.dataset.choose === target)));
+  for (const id of ['nix', 'amber']) {
+    const bio = $(`#about-${id}`);
+    if (bio) bio.hidden = id !== target;
+  }
+  if (!fromPhone) {
+    duoPhone?.setPersona(target, { silent: true });
+  }
+  if (changed && !reduced.matches) {
+    for (const el of [$('.bio')]) {
+      el?.animate(
+        [
+          { transform: 'translateY(8px)', opacity: 0.4 },
+          { transform: 'none', opacity: 1 },
+        ],
+        { duration: 300, easing: 'ease-out' }
+      );
+    }
+  }
+}
+
+duoPhone = mountDuoPhone({
+  getLocale: () => language,
+  onPersonaSync: (who) => selectDuoCompanion(who, { fromPhone: true }),
+});
+
 all('[data-choose]').forEach((btn) => {
-  btn.addEventListener('click', () => {
-    const who = btn.dataset.choose;
-    if (!explore || who === explore.dataset.who) return;
-    explore.dataset.who = who;
-    all('[data-choose]').forEach((item) => item.setAttribute('aria-pressed', String(item === btn)));
-    for (const id of ['nix', 'amber']) {
-      const bio = $(`#about-${id}`);
-      const screen = $(`#${id}Screen`);
-      if (bio) bio.hidden = id !== who;
-      if (screen) screen.hidden = id !== who;
-    }
-    if (!reduced.matches) {
-      for (const el of [$('.phone'), $('.bio')]) {
-        el?.animate(
-          [
-            { transform: 'translateY(9px)', opacity: 0.35 },
-            { transform: 'none', opacity: 1 },
-          ],
-          { duration: 350, easing: 'ease-out' }
-        );
-      }
-    }
-  });
+  btn.addEventListener('click', () => selectDuoCompanion(btn.dataset.choose));
 });
 
 // Modal de download (reaproveitado de NIX-Amber-Site.html)
@@ -413,6 +442,7 @@ refreshRelease((latest) => {
 // Exposição limpa para inspeção/diagnóstico automatizado no navegador
 window.__NIX_SITE__ = {
   hero,
+  duoPhone,
   studio,
   getLocale: () => language,
 };

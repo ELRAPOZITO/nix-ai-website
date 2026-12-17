@@ -55,6 +55,19 @@ export {
 };
 
 const AMBER_PINK_COLORS = ['#fff7fc', '#ffd8eb', '#ffadc7', '#e06c9f', '#ff9ec6'];
+const AMBER_GOLD_COLORS = ['#fff8e2', '#fff3bd', '#ffe774', '#e69a34', '#ffd161'];
+const NIX_LILAC_COLORS = ['#f9f2ff', '#ead8fc', '#ceaef6', '#9365cd', '#debcff'];
+const EYE_BLUE_COLORS = ['#f0f9ff', '#cdeaff', '#7ec4ff', '#3a7fd5', '#8bd0ff'];
+const EYE_MINT_COLORS = ['#f0fffb', '#c6f7ea', '#7be3ca', '#2ea88e', '#7decd2'];
+
+export const EYE_COLOR_PRESETS = Object.freeze({
+  rose: AMBER_PINK_COLORS,
+  lilac: NIX_LILAC_COLORS,
+  gold: AMBER_GOLD_COLORS,
+  blue: EYE_BLUE_COLORS,
+  mint: EYE_MINT_COLORS,
+});
+
 const AMBER_ORGANIC_PALETTE = {
   ...resolveOrganicFacePalette('custom', '#FFADC7'),
   gradStart: '#FFF7FC',
@@ -79,6 +92,18 @@ function mixHexColor(from, to, progress) {
     return Math.round(a + (b - a) * progress).toString(16).padStart(2, '0');
   });
   return '#' + ch.join('');
+}
+
+export function buildEyeColorsFromHex(hex) {
+  if (typeof hex !== 'string' || !/^#[0-9a-f]{6}$/i.test(hex)) return null;
+  const base = hex.toLowerCase();
+  return [
+    mixHexColor('#ffffff', base, 0.14),
+    mixHexColor('#ffffff', base, 0.52),
+    base,
+    mixHexColor('#180e24', base, 0.72),
+    mixHexColor('#ffffff', base, 0.28),
+  ];
 }
 
 /**
@@ -119,7 +144,8 @@ export function createOfficialFaceController(canvas, options = {}) {
   const activity = createActivityFace(engine);
   const coordinator = new NixContextualExpressionCoordinator();
 
-  const basePalette = persona === 'nix' ? NIX_LAVENDER_PALETTE : AMBER_ORGANIC_PALETTE;
+  let basePalette = persona === 'nix' ? NIX_LAVENDER_PALETTE : AMBER_ORGANIC_PALETTE;
+  let customEyeColors = persona === 'amber' ? AMBER_PINK_COLORS : null;
   let mode = 'idle';
   let organicOverride = false;
   let lastPose = player.advance(0, true);
@@ -249,6 +275,35 @@ export function createOfficialFaceController(canvas, options = {}) {
     engine.triggerBlinkNow();
   }
 
+  function setAppearance({ eyePreset, eyeHex, eyeScale: nextScale, glowIntensity: nextGlow } = {}) {
+    let resolved = undefined;
+    if (eyePreset && Object.hasOwn(EYE_COLOR_PRESETS, eyePreset)) {
+      resolved = EYE_COLOR_PRESETS[eyePreset];
+    } else if (eyeHex) {
+      resolved = buildEyeColorsFromHex(eyeHex);
+    } else if (eyePreset === 'default') {
+      resolved = persona === 'amber' ? AMBER_PINK_COLORS : null;
+    }
+
+    if (resolved !== undefined) {
+      customEyeColors = resolved;
+      if (resolved) {
+        basePalette = {
+          ...resolveOrganicFacePalette('custom', resolved[2]),
+          gradStart: resolved[0],
+          gradEnd: resolved[2],
+        };
+      } else {
+        basePalette = persona === 'nix' ? NIX_LAVENDER_PALETTE : AMBER_ORGANIC_PALETTE;
+      }
+    }
+
+    const patch = {};
+    if (Number.isFinite(nextScale)) patch.eyeScale = clamp(nextScale, 0.75, 1.3);
+    if (Number.isFinite(nextGlow)) patch.glowIntensity = clamp(nextGlow, 0, 1.5);
+    if (Object.keys(patch).length) engine.setConfig(patch);
+  }
+
   function setReducedMotion(reduced) {
     engine.setConfig({
       naturalBlinks: !reduced,
@@ -314,14 +369,14 @@ export function createOfficialFaceController(canvas, options = {}) {
         { fitToContainer: true }
       );
     } else {
-      // Aplica a paleta rosa pastel oficial da Amber via canal nativo `tint` de drawFaceArt,
+      // Aplica a paleta personalizada/oficial via canal nativo `tint` de drawFaceArt,
       // preservando a transição suave para tints contextuais da Micro-IA (web_search, coding_focus, etc.)
       let renderPose = pose;
-      if (persona === 'amber') {
+      if (customEyeColors) {
         const hasReactionTint = Boolean(pose.tint && pose.tintMix > 0.005);
         const blendedTint = hasReactionTint
-          ? AMBER_PINK_COLORS.map((hex, i) => mixHexColor(hex, pose.tint[i] ?? hex, pose.tintMix))
-          : AMBER_PINK_COLORS;
+          ? customEyeColors.map((hex, i) => mixHexColor(hex, pose.tint[i] ?? hex, pose.tintMix))
+          : customEyeColors;
         renderPose = { ...pose, tint: blendedTint, tintMix: 1 };
       }
       drawFaceArt(ctx, { width: frameWidth, height: frameHeight }, renderPose, {
@@ -375,6 +430,7 @@ export function createOfficialFaceController(canvas, options = {}) {
     triggerTouch,
     triggerBlink,
     setReducedMotion,
+    setAppearance,
     stepAndRender,
     warmup,
     getState,

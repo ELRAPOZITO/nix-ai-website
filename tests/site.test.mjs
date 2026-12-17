@@ -130,4 +130,8 @@ test("dist/index.html respeita CSP estrita (sem scripts ou handlers inline), inc
   assert.match(gpl, /GNU GENERAL PUBLIC LICENSE/);
   const ofl = await fs.readFile(new URL("../dist/fonts/OFL.txt", import.meta.url), "utf8");
   assert.match(ofl, /SIL OPEN FONT LICENSE/);
+  assert.match(html, /id="assistentes"[^>]*data-who="amber"/, "Conheça a dupla deve abrir na Amber por padrão");
+  assert.match(html, /id="duo-phone-canvas-amber"/, "Deve renderizar a Amber com motor facial oficial no aparelho interativo");
+  assert.match(html, /id="duo-phone-canvas-nix"/, "Deve renderizar o NIX com motor facial oficial no aparelho interativo");
+  assert.match(html, /data-tint="#f384ac"[^>]*aria-pressed="true"/, "Fundo translúcido padrão deve iniciar na cor rosa");
 });
