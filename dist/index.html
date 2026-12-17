@@ -21,12 +21,9 @@
 <body>
 <a href="#inicio" class="skip" data-text="skip">Ir para o conteúdo</a>
 
-<!-- Definições vetoriais compartilhadas (ícones, logotipo e recorte exato do visor) -->
+<!-- Definições vetoriais compartilhadas (ícones e logotipo) -->
 <svg width="0" height="0" class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <defs>
-    <clipPath id="visor-clip" clipPathUnits="objectBoundingBox">
-      <path d="M0.5 0 C0.8182 0 0.9860 0.0532 0.9930 0.4734 C1 0.9309 0.8147 1 0.5 1 C0.1853 1 0 0.9309 0.0070 0.4734 C0.0140 0.0532 0.1818 0 0.5 0 Z"/>
-    </clipPath>
     <symbol id="mark" viewBox="0 0 60 38">
       <g transform="rotate(-9 18 19)"><rect x="1" y="3" width="33" height="31" rx="12.5" fill="#c3b4ff"/><path d="M12 15v6m10-6v6" stroke="#1b1835" stroke-width="4.5" stroke-linecap="round"/></g>
       <g transform="rotate(9 41 19)"><rect x="26" y="5" width="33" height="30" rx="12.5" fill="#ffb8d7" stroke="#100e28" stroke-width="2"/><path d="M35 15h5v6c0 3-4 3-4 0v-4l-2-2zm14 0h-5v6c0 3 4 3 4 0v-4l2-2z" fill="#241829"/></g>
@@ -95,83 +92,81 @@
   </div>
 
   <div class="duo">
-    <!-- NIX (Carcaça artística de NIX-Amber-Site.html + Motor facial oficial no visor) -->
+    <!-- NIX (Celularzinho horizontal estilizado + Motor facial oficial no visor OLED) -->
     <button type="button" class="pet nix" aria-label="Interagir com o NIX" data-name="NIX" data-persona="nix">
       <span class="drift">
         <span class="body">
           <span class="robot-wrap">
-            <svg class="robot robot-back" viewBox="0 0 420 370" aria-hidden="true">
+            <svg class="robot robot-back" viewBox="0 0 440 275" aria-hidden="true">
               <defs>
-                <radialGradient id="nshell" cx="0.43" cy="0.22" r="0.84"><stop offset="0" stop-color="#fcfaff"/><stop offset="0.2" stop-color="#dedaff"/><stop offset="0.4" stop-color="#bdb4ff"/><stop offset="0.6" stop-color="#8e79ee"/><stop offset="0.8" stop-color="#584aa2"/><stop offset="1" stop-color="#bdb4ff"/></radialGradient>
-                <radialGradient id="nface" cx="0.53" cy="0.58" r="0.68"><stop offset="0" stop-color="#060519"/><stop offset="0.25" stop-color="#09071c"/><stop offset="0.5" stop-color="#110f2a"/><stop offset="0.75" stop-color="#282051"/><stop offset="1" stop-color="#8e79ee"/></radialGradient>
-                <linearGradient id="nedge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#584aa2"/><stop offset="0.25" stop-color="#8e79ee"/><stop offset="0.5" stop-color="#352762"/><stop offset="0.75" stop-color="#dedaff"/><stop offset="1" stop-color="#fcfaff"/></linearGradient>
-                <linearGradient id="nside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dedaff"/><stop offset="0.3333" stop-color="#8e79ee"/><stop offset="0.6667" stop-color="#584aa2"/><stop offset="1" stop-color="#bdb4ff"/></linearGradient>
-                <linearGradient id="nrim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#dedaff"/><stop offset="0.6667" stop-color="#8e79ee"/><stop offset="1" stop-color="#dedaff"/></linearGradient>
-                <radialGradient id="nbottom" cx="0.5" cy="1" r="0.68"><stop offset="0" stop-color="#aa91ff" stop-opacity=".62"/><stop offset="0.5" stop-color="#9474ff" stop-opacity=".14"/><stop offset="1" stop-color="#352762" stop-opacity="0"/></radialGradient>
-                <radialGradient id="nbulb" cx="0.34" cy="0.27" r="0.86"><stop offset="0" stop-color="#ffffff"/><stop offset="0.25" stop-color="#dedaff"/><stop offset="0.5" stop-color="#bdb4ff"/><stop offset="0.75" stop-color="#8e79ee"/><stop offset="1" stop-color="#352762"/></radialGradient>
-                <radialGradient id="nbulbglow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#aa91ff" stop-opacity=".75"/><stop offset="0.55" stop-color="#aa91ff" stop-opacity=".28"/><stop offset="1" stop-color="#aa91ff" stop-opacity="0"/></radialGradient>
-                <filter id="nsoft" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
-                <filter id="nfine" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.7"/></filter>
-                <path id="nscreen" d="M210 102C301 102 349 112 351 191C353 277 300 290 210 290C120 290 67 277 69 191C71 112 119 102 210 102Z"/>
-                <path id="ncase" d="M210 75C297 75 357 91 370 166C391 288 331 322 210 322C89 322 29 288 50 166C63 91 123 75 210 75Z"/>
-                <clipPath id="nclip"><use href="#nscreen"/></clipPath>
+                <linearGradient id="nshell" x1="0.08" y1="0" x2="0.92" y2="1">
+                  <stop offset="0" stop-color="#f6f8ff"/>
+                  <stop offset="0.22" stop-color="#cfe2ff"/>
+                  <stop offset="0.52" stop-color="#9e95ff"/>
+                  <stop offset="0.82" stop-color="#5d4fa8"/>
+                  <stop offset="1" stop-color="#a8c2ff"/>
+                </linearGradient>
+                <linearGradient id="nrim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                  <stop offset="0.45" stop-color="#c6d6ff" stop-opacity=".65"/>
+                  <stop offset="1" stop-color="#8b7ef0" stop-opacity=".85"/>
+                </linearGradient>
+                <radialGradient id="nface" cx="0.5" cy="0.52" r="0.72">
+                  <stop offset="0" stop-color="#070618"/>
+                  <stop offset="0.55" stop-color="#0d0b24"/>
+                  <stop offset="0.88" stop-color="#1d1842"/>
+                  <stop offset="1" stop-color="#382d6e"/>
+                </radialGradient>
+                <radialGradient id="nbottom" cx="0.5" cy="1" r="0.65">
+                  <stop offset="0" stop-color="#9fb8ff" stop-opacity=".46"/>
+                  <stop offset="0.5" stop-color="#8e79ee" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#1a1438" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="nbtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f2f6ff"/>
+                  <stop offset="1" stop-color="#7c73cc"/>
+                </linearGradient>
               </defs>
-              <g class="antenna">
-                <path d="M195 87Q191 50 160 37" fill="none" stroke="#584aa2" stroke-width="12"/>
-                <path d="M192 87Q187 50 159 36" stroke="#dedaff" stroke-width="7" fill="none"/>
-                <circle cx="156" cy="36" r="46" fill="url(#nbulbglow)"/>
-                <circle cx="156" cy="36" r="20" fill="url(#nbulb)" stroke="#fcfaff" stroke-width="1.4"/>
-                <ellipse cx="150" cy="29" rx="6" ry="4" fill="white" transform="rotate(-30 150 29)"/>
-              </g>
-              <g>
-                <rect x="22" y="163" width="59" height="98" rx="29" fill="url(#nshell)" stroke="#bdb4ff"/>
-                <rect x="21" y="178" width="31" height="69" rx="15" fill="url(#nside)" stroke="#dedaff" stroke-width="1.2"/>
-                <path d="M33 191 Q27 207 32 225" stroke="#fcfaff" fill="none" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="50" cy="209" rx="11" ry="48" fill="#352762" opacity=".6" filter="url(#nsoft)"/>
-              </g>
-              <g transform="translate(420 0) scale(-1 1)">
-                <rect x="22" y="163" width="59" height="98" rx="29" fill="url(#nshell)" stroke="#bdb4ff"/>
-                <rect x="21" y="178" width="31" height="69" rx="15" fill="url(#nside)" stroke="#dedaff" stroke-width="1.2"/>
-                <path d="M33 191 Q27 207 32 225" stroke="#fcfaff" fill="none" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="50" cy="209" rx="11" ry="48" fill="#352762" opacity=".6" filter="url(#nsoft)"/>
-              </g>
-              <use href="#ncase" fill="url(#nshell)" stroke="url(#nrim)" stroke-width="3"/>
-              <path d="M58 166C72 79 183 80 224 81Q72 91 58 166" fill="white" opacity=".95"/>
-              <path d="M256 87Q335 91 351 143Q323 113 256 87" fill="#fff" opacity=".62" filter="url(#nfine)"/>
-              <path d="M71 261C101 329 304 334 349 258C326 337 92 346 71 261Z" fill="#dedaff" opacity=".64" filter="url(#nfine)"/>
-              <use href="#nscreen" stroke="url(#nedge)" stroke-width="12" fill="none"/>
-              <use href="#nscreen" stroke="#120f2d" stroke-width="4" fill="url(#nface)"/>
-              <g clip-path="url(#nclip)"><use href="#nscreen" fill="url(#nbottom)" opacity=".5"/></g>
+              <!-- Botões físicos laterais (volume + energia na borda superior) -->
+              <rect x="102" y="19" width="54" height="9" rx="4.5" fill="url(#nbtn)" stroke="#ffffff88" stroke-width="1"/>
+              <rect x="172" y="19" width="32" height="9" rx="4.5" fill="url(#nbtn)" stroke="#ffffff88" stroke-width="1"/>
+              <!-- Corpo metálico arredondado do celular -->
+              <rect x="20" y="26" width="400" height="223" rx="44" fill="url(#nshell)" stroke="url(#nrim)" stroke-width="2.6"/>
+              <!-- Brilho metálico na borda superior e inferior -->
+              <path d="M62 29 H378" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M84 246 H356" stroke="#dbe6ff" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+              <!-- Moldura interna preta -->
+              <rect x="30" y="36" width="380" height="203" rx="35" fill="#0b091c" stroke="#2c2459" stroke-width="2"/>
+              <!-- Tela OLED escura -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#nface)"/>
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#nbottom)"/>
             </svg>
 
             <span class="visor-face">
-              <canvas id="hero-face-nix" class="official-face-canvas" width="420" height="280" aria-hidden="true"></canvas>
+              <canvas id="hero-face-nix" class="official-face-canvas" width="440" height="230" aria-hidden="true"></canvas>
             </span>
 
-            <svg class="robot robot-front" viewBox="0 0 420 370" aria-hidden="true">
+            <svg class="robot robot-front" viewBox="0 0 440 275" aria-hidden="true">
               <defs>
-                <radialGradient id="nshine" cx="0.5" cy="0" r="0.93"><stop offset="0" stop-color="#ffffff" stop-opacity=".32"/><stop offset="0.5" stop-color="#dedaff" stop-opacity=".12"/><stop offset="1" stop-color="#dedaff" stop-opacity="0"/></radialGradient>
-                <radialGradient id="npaw" cx="0.36" cy="0.21" r="0.88"><stop offset="0" stop-color="#fcfaff"/><stop offset="0.2" stop-color="#dedaff"/><stop offset="0.4" stop-color="#bdb4ff"/><stop offset="0.6" stop-color="#8e79ee"/><stop offset="0.8" stop-color="#352762"/><stop offset="1" stop-color="#dedaff"/></radialGradient>
-                <filter id="nfine2" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.7"/></filter>
-                <path id="nscreen2" d="M210 102C301 102 349 112 351 191C353 277 300 290 210 290C120 290 67 277 69 191C71 112 119 102 210 102Z"/>
-                <clipPath id="nclip2"><use href="#nscreen2"/></clipPath>
+                <linearGradient id="nshine" x1="0" y1="0" x2="0.65" y2="0.9">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+                  <stop offset="0.38" stop-color="#dbe4ff" stop-opacity=".07"/>
+                  <stop offset="0.68" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="nphoneclip"><rect x="39" y="45" width="362" height="185" rx="28"/></clipPath>
               </defs>
-              <g clip-path="url(#nclip2)">
-                <path d="M75 182Q80 103 215 106C299 109 324 125 333 144Q206 119 75 182Z" fill="url(#nshine)"/>
-                <path d="M88 154C101 123 140 117 171 115" stroke="#fff" opacity=".48" fill="none" stroke-width="3.2" stroke-linecap="round" filter="url(#nfine2)"/>
-                <path d="M329 160q12 21 7 53" stroke="#c8cdff" opacity=".35" fill="none" stroke-width="3" stroke-linecap="round" filter="url(#nfine2)"/>
-                <path d="M152 280q100 15 160 -19" fill="none" stroke="#dedaff" opacity=".3" stroke-width="2" filter="url(#nfine2)"/>
+              <g clip-path="url(#nphoneclip)">
+                <!-- Reflexo diagonal de vidro OLED -->
+                <path d="M39 45 H275 L155 230 H39 Z" fill="url(#nshine)"/>
+                <path d="M68 50 H188" stroke="#ffffff" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Barra discreta de gestos na base da tela -->
+                <rect x="176" y="218" width="88" height="3.6" rx="1.8" fill="#e2e8ff" opacity=".28"/>
+                <!-- Câmera frontal punch-hole na borda esquerda -->
+                <circle cx="55" cy="137.5" r="5.6" fill="#05040d" stroke="#302b52" stroke-width="1.2"/>
+                <circle cx="53.6" cy="136.1" r="1.5" fill="#9bc5ff" opacity=".55"/>
               </g>
-              <g transform="rotate(27 105 308)">
-                <ellipse cx="102" cy="310" rx="36" ry="29" fill="url(#npaw)" stroke="#bdb4ff" stroke-width="1"/>
-                <path d="M76 303Q83 290 95 291" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".76" filter="url(#nfine2)"/>
-              </g>
-              <g transform="translate(420 0) scale(-1 1)">
-                <g transform="rotate(27 105 308)">
-                  <ellipse cx="102" cy="310" rx="36" ry="29" fill="url(#npaw)" stroke="#bdb4ff" stroke-width="1"/>
-                  <path d="M76 303Q83 290 95 291" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".76" filter="url(#nfine2)"/>
-                </g>
-              </g>
+              <!-- Borda interna sutil do vidro -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="none" stroke="#dce5ff" stroke-opacity=".14" stroke-width="1.2"/>
             </svg>
           </span>
         </span>
@@ -179,90 +174,81 @@
       </span>
     </button>
 
-    <!-- AMBER (Carcaça artística de NIX-Amber-Site.html + Motor facial oficial no visor) -->
+    <!-- AMBER (Celularzinho horizontal estilizado + Motor facial oficial no visor OLED) -->
     <button type="button" class="pet amber" aria-label="Interagir com a Amber" data-name="Amber" data-persona="amber">
       <span class="drift">
         <span class="body">
           <span class="robot-wrap">
-            <svg class="robot robot-back" viewBox="0 0 420 370" aria-hidden="true">
+            <svg class="robot robot-back" viewBox="0 0 440 275" aria-hidden="true">
               <defs>
-                <radialGradient id="ashell" cx="0.43" cy="0.22" r="0.84"><stop offset="0" stop-color="#fff7fc"/><stop offset="0.2" stop-color="#ffd8eb"/><stop offset="0.4" stop-color="#ffaac9"/><stop offset="0.6" stop-color="#f477aa"/><stop offset="0.8" stop-color="#a1447c"/><stop offset="1" stop-color="#ffaac9"/></radialGradient>
-                <radialGradient id="aface" cx="0.53" cy="0.58" r="0.68"><stop offset="0" stop-color="#060519"/><stop offset="0.25" stop-color="#09071c"/><stop offset="0.5" stop-color="#170e29"/><stop offset="0.75" stop-color="#361d41"/><stop offset="1" stop-color="#f477aa"/></radialGradient>
-                <linearGradient id="aedge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1447c"/><stop offset="0.25" stop-color="#f477aa"/><stop offset="0.5" stop-color="#572b63"/><stop offset="0.75" stop-color="#ffd8eb"/><stop offset="1" stop-color="#fff7fc"/></linearGradient>
-                <linearGradient id="aside" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd8eb"/><stop offset="0.3333" stop-color="#f477aa"/><stop offset="0.6667" stop-color="#a1447c"/><stop offset="1" stop-color="#ffaac9"/></linearGradient>
-                <linearGradient id="arim" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="0.3333" stop-color="#ffd8eb"/><stop offset="0.6667" stop-color="#f477aa"/><stop offset="1" stop-color="#ffd8eb"/></linearGradient>
-                <radialGradient id="aear" cx="0.38" cy="0.19" r="0.95"><stop offset="0" stop-color="#fff7fc"/><stop offset="0.3333" stop-color="#ffd8eb"/><stop offset="0.6667" stop-color="#ffaac9"/><stop offset="1" stop-color="#a1447c"/></radialGradient>
-                <linearGradient id="ainner" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a1447c"/><stop offset="0.3333" stop-color="#f477aa"/><stop offset="0.6667" stop-color="#ffaac9"/><stop offset="1" stop-color="#ffd8eb"/></linearGradient>
-                <radialGradient id="abottom" cx="0.5" cy="1" r="0.68"><stop offset="0" stop-color="#fc95bc" stop-opacity=".58"/><stop offset="0.5" stop-color="#ff7bb5" stop-opacity=".14"/><stop offset="1" stop-color="#572b63" stop-opacity="0"/></radialGradient>
-                <filter id="asoft" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5"/></filter>
-                <filter id="afine" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.7"/></filter>
-                <path id="ascreen" d="M210 102C301 102 349 112 351 191C353 277 300 290 210 290C120 290 67 277 69 191C71 112 119 102 210 102Z"/>
-                <path id="acase" d="M210 75C297 75 357 91 370 166C391 288 331 322 210 322C89 322 29 288 50 166C63 91 123 75 210 75Z"/>
-                <clipPath id="aclip"><use href="#ascreen"/></clipPath>
+                <linearGradient id="ashell" x1="0.08" y1="0" x2="0.92" y2="1">
+                  <stop offset="0" stop-color="#fff8fc"/>
+                  <stop offset="0.22" stop-color="#ffd9ec"/>
+                  <stop offset="0.54" stop-color="#f688b7"/>
+                  <stop offset="0.84" stop-color="#9e4276"/>
+                  <stop offset="1" stop-color="#ffb5d5"/>
+                </linearGradient>
+                <linearGradient id="arim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                  <stop offset="0.45" stop-color="#ffd5e8" stop-opacity=".68"/>
+                  <stop offset="1" stop-color="#e372a6" stop-opacity=".85"/>
+                </linearGradient>
+                <radialGradient id="aface" cx="0.5" cy="0.52" r="0.72">
+                  <stop offset="0" stop-color="#090616"/>
+                  <stop offset="0.55" stop-color="#130b22"/>
+                  <stop offset="0.88" stop-color="#291538"/>
+                  <stop offset="1" stop-color="#4d2457"/>
+                </radialGradient>
+                <radialGradient id="abottom" cx="0.5" cy="1" r="0.65">
+                  <stop offset="0" stop-color="#ff9ec8" stop-opacity=".46"/>
+                  <stop offset="0.5" stop-color="#f477aa" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#2c1438" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="abtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff5fa"/>
+                  <stop offset="1" stop-color="#cf6496"/>
+                </linearGradient>
               </defs>
-              <g>
-                <path d="M62 140Q55 105 62 48Q65 20 92 30Q144 47 172 92L116 149Z" fill="url(#aear)" stroke="#ffd8eb" stroke-width="3"/>
-                <path d="M75 119Q70 80 76 52Q77 43 88 47Q126 62 146 92L118 130Z" fill="url(#ainner)" stroke="#ffe1ed" stroke-width="2.5"/>
-                <path d="M76 36Q86 31 110 46" fill="none" stroke="white" opacity=".86" stroke-width="4" stroke-linecap="round"/>
-              </g>
-              <g transform="translate(420 0) scale(-1 1)">
-                <path d="M62 140Q55 105 62 48Q65 20 92 30Q144 47 172 92L116 149Z" fill="url(#aear)" stroke="#ffd8eb" stroke-width="3"/>
-                <path d="M75 119Q70 80 76 52Q77 43 88 47Q126 62 146 92L118 130Z" fill="url(#ainner)" stroke="#ffe1ed" stroke-width="2.5"/>
-                <path d="M76 36Q86 31 110 46" fill="none" stroke="white" opacity=".86" stroke-width="4" stroke-linecap="round"/>
-              </g>
-              <g>
-                <rect x="22" y="163" width="59" height="98" rx="29" fill="url(#ashell)" stroke="#ffaac9"/>
-                <rect x="21" y="178" width="31" height="69" rx="15" fill="url(#aside)" stroke="#ffd8eb" stroke-width="1.2"/>
-                <path d="M33 191 Q27 207 32 225" stroke="#fff7fc" fill="none" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="50" cy="209" rx="11" ry="48" fill="#572b63" opacity=".6" filter="url(#asoft)"/>
-              </g>
-              <g transform="translate(420 0) scale(-1 1)">
-                <rect x="22" y="163" width="59" height="98" rx="29" fill="url(#ashell)" stroke="#ffaac9"/>
-                <rect x="21" y="178" width="31" height="69" rx="15" fill="url(#aside)" stroke="#ffd8eb" stroke-width="1.2"/>
-                <path d="M33 191 Q27 207 32 225" stroke="#fff7fc" fill="none" stroke-width="4" stroke-linecap="round"/>
-                <ellipse cx="50" cy="209" rx="11" ry="48" fill="#572b63" opacity=".6" filter="url(#asoft)"/>
-              </g>
-              <use href="#acase" fill="url(#ashell)" stroke="url(#arim)" stroke-width="3"/>
-              <path d="M58 166C72 79 183 80 224 81Q72 91 58 166" fill="white" opacity=".95"/>
-              <path d="M256 87Q335 91 351 143Q323 113 256 87" fill="#fff" opacity=".62" filter="url(#afine)"/>
-              <path d="M71 261C101 329 304 334 349 258C326 337 92 346 71 261Z" fill="#ffd8eb" opacity=".64" filter="url(#afine)"/>
-              <use href="#ascreen" stroke="url(#aedge)" stroke-width="12" fill="none"/>
-              <use href="#ascreen" stroke="#120f2d" stroke-width="4" fill="url(#aface)"/>
-              <g clip-path="url(#aclip)"><use href="#ascreen" fill="url(#abottom)" opacity=".48"/></g>
+              <!-- Botões físicos laterais (espelhados) -->
+              <rect x="284" y="19" width="54" height="9" rx="4.5" fill="url(#abtn)" stroke="#ffffff88" stroke-width="1"/>
+              <rect x="236" y="19" width="32" height="9" rx="4.5" fill="url(#abtn)" stroke="#ffffff88" stroke-width="1"/>
+              <!-- Corpo metálico arredondado do celular -->
+              <rect x="20" y="26" width="400" height="223" rx="44" fill="url(#ashell)" stroke="url(#arim)" stroke-width="2.6"/>
+              <!-- Brilho metálico na borda superior e inferior -->
+              <path d="M62 29 H378" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M84 246 H356" stroke="#ffe0ef" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+              <!-- Moldura interna preta -->
+              <rect x="30" y="36" width="380" height="203" rx="35" fill="#0d0819" stroke="#4f2454" stroke-width="2"/>
+              <!-- Tela OLED escura -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#aface)"/>
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#abottom)"/>
             </svg>
 
             <span class="visor-face">
-              <canvas id="hero-face-amber" class="official-face-canvas" width="420" height="280" aria-hidden="true"></canvas>
+              <canvas id="hero-face-amber" class="official-face-canvas" width="440" height="230" aria-hidden="true"></canvas>
             </span>
 
-            <svg class="robot robot-front" viewBox="0 0 420 370" aria-hidden="true">
+            <svg class="robot robot-front" viewBox="0 0 440 275" aria-hidden="true">
               <defs>
-                <radialGradient id="ashine" cx="0.5" cy="0" r="0.93"><stop offset="0" stop-color="#ffffff" stop-opacity=".32"/><stop offset="0.5" stop-color="#ffd8eb" stop-opacity=".12"/><stop offset="1" stop-color="#ffd8eb" stop-opacity="0"/></radialGradient>
-                <radialGradient id="apaw" cx="0.36" cy="0.21" r="0.88"><stop offset="0" stop-color="#fff7fc"/><stop offset="0.2" stop-color="#ffd8eb"/><stop offset="0.4" stop-color="#ffaac9"/><stop offset="0.6" stop-color="#f477aa"/><stop offset="0.8" stop-color="#572b63"/><stop offset="1" stop-color="#ffd8eb"/></radialGradient>
-                <filter id="afine2" x="-150%" y="-150%" width="400%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.7"/></filter>
-                <path id="ascreen2" d="M210 102C301 102 349 112 351 191C353 277 300 290 210 290C120 290 67 277 69 191C71 112 119 102 210 102Z"/>
-                <clipPath id="aclip2"><use href="#ascreen2"/></clipPath>
+                <linearGradient id="ashine" x1="0" y1="0" x2="0.65" y2="0.9">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+                  <stop offset="0.38" stop-color="#ffe1f0" stop-opacity=".07"/>
+                  <stop offset="0.68" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="aphoneclip"><rect x="39" y="45" width="362" height="185" rx="28"/></clipPath>
               </defs>
-              <g clip-path="url(#aclip2)">
-                <path d="M75 182Q80 103 215 106C299 109 324 125 333 144Q206 119 75 182Z" fill="url(#ashine)"/>
-                <path d="M88 154C101 123 140 117 171 115" stroke="#fff" opacity=".48" fill="none" stroke-width="3.2" stroke-linecap="round" filter="url(#afine2)"/>
-                <path d="M329 160q12 21 7 53" stroke="#ffcff1" opacity=".35" fill="none" stroke-width="3" stroke-linecap="round" filter="url(#afine2)"/>
-                <path d="M152 280q100 15 160 -19" fill="none" stroke="#ffd8eb" opacity=".3" stroke-width="2" filter="url(#afine2)"/>
+              <g clip-path="url(#aphoneclip)">
+                <!-- Reflexo diagonal de vidro OLED -->
+                <path d="M39 45 H275 L155 230 H39 Z" fill="url(#ashine)"/>
+                <path d="M68 50 H188" stroke="#ffffff" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Barra discreta de gestos na base da tela -->
+                <rect x="176" y="218" width="88" height="3.6" rx="1.8" fill="#ffe4f2" opacity=".28"/>
+                <!-- Câmera frontal punch-hole na borda direita -->
+                <circle cx="385" cy="137.5" r="5.6" fill="#07040e" stroke="#4a2852" stroke-width="1.2"/>
+                <circle cx="383.6" cy="136.1" r="1.5" fill="#ffb8d9" opacity=".55"/>
               </g>
-              <g transform="rotate(27 105 308)">
-                <ellipse cx="102" cy="310" rx="36" ry="29" fill="url(#apaw)" stroke="#ffaac9" stroke-width="1"/>
-                <path d="M76 303Q83 290 95 291" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".76" filter="url(#afine2)"/>
-              </g>
-              <g transform="translate(420 0) scale(-1 1)">
-                <g transform="rotate(27 105 308)">
-                  <ellipse cx="102" cy="310" rx="36" ry="29" fill="url(#apaw)" stroke="#ffaac9" stroke-width="1"/>
-                  <path d="M76 303Q83 290 95 291" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".76" filter="url(#afine2)"/>
-                </g>
-              </g>
-              <g transform="translate(323 109) rotate(12)">
-                <path d="M0 -19Q4 -4 18 0Q4 4 0 19Q-4 4 -18 0Q-4 -4 0 -19" fill="#ffedab" stroke="#ffbc73" stroke-width="4" stroke-linejoin="round"/>
-                <path d="M0 -17Q4 -4 17 0Q4 4 0 17Q-4 4 -17 0Q-4 -4 0 -17" fill="#fff1b4" stroke="#fffbe8" stroke-width="2" stroke-linejoin="round"/>
-              </g>
+              <!-- Borda interna sutil do vidro -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="none" stroke="#ffe1f1" stroke-opacity=".15" stroke-width="1.2"/>
             </svg>
           </span>
         </span>

@@ -82,36 +82,35 @@ h1{font-size:min(10.35vw,calc(var(--unit)*13.15),184px);line-height:1.14;letter-
 h1 .and{font-size:.76em;color:#ffffff;display:inline-block;vertical-align:.055em;margin-inline:-.052em}
 .headline p{font-size:clamp(18px,2.4svh,30px);line-height:1.5;margin-top:calc(var(--unit)*.9);color:#ebebff;font-weight:400;letter-spacing:.002em;text-shadow:0 2px 14px #09001980}
 
-/* Duo + Visor com motores faciais oficiais */
-.duo{display:flex;position:absolute;left:50%;top:55.55%;transform:translate(-50%,-50%);align-items:center;justify-content:center;gap:min(1.6vw,2.3svh);perspective:1200px}
-.pet{position:relative;display:block;flex:none;width:min(30.3vw,calc(var(--unit)*42),605px);aspect-ratio:420/370;outline-offset:0;user-select:none;border-radius:42%;touch-action:pan-y;--tint:#a189ff;--angle:-5deg;--deg:-1;--bloom:#8d78ff5c;cursor:pointer;perspective:1000px}
+/* Duo + Celularzinhos horizontais com motores faciais oficiais */
+.duo{display:flex;position:absolute;left:50%;top:57%;transform:translate(-50%,-50%);align-items:center;justify-content:center;gap:min(2.4vw,3svh);perspective:1200px}
+.pet{position:relative;display:block;flex:none;width:min(33.5vw,calc(var(--unit)*47.5),540px);aspect-ratio:440/275;overflow:visible;outline-offset:0;user-select:none;border-radius:16% / 24%;touch-action:pan-y;--tint:#9ec8ff;--angle:-5deg;--deg:-1;--bloom:#7ea4ff59;cursor:pointer;perspective:1000px}
 .amber{--tint:#ffadcf;--angle:5deg;--deg:1;--bloom:#ff8ac652}
-.pet:before{content:"";position:absolute;inset:0 -8% -18%;background:radial-gradient(ellipse at center,var(--bloom),transparent 67%);opacity:.9;transition:opacity .46s}
-.pet:after{content:"";position:absolute;bottom:-5%;height:6%;left:13%;width:74%;background:radial-gradient(ellipse,var(--tint),transparent 70%);filter:blur(6px);opacity:.66}
+.pet:before{content:"";position:absolute;inset:-8% -8% -22%;background:radial-gradient(ellipse at center,var(--bloom),transparent 67%);opacity:.92;transition:opacity .46s}
+.pet:after{content:"";position:absolute;bottom:-11%;height:9%;left:11%;width:78%;background:radial-gradient(ellipse,var(--tint),transparent 70%);filter:blur(7px);opacity:.66}
 .drift,.body,.robot-wrap{position:absolute;inset:0;display:block;width:100%;height:100%}
 .body{will-change:transform}
 .drift{animation:float 5.2s infinite ease-in-out;will-change:transform}
 .amber .drift{animation-delay:-2.7s;animation-duration:5.7s}
-@keyframes float{0%,100%{transform:translateY(-2.2%)}50%{transform:translateY(2.2%)}}
-.robot-wrap{transform-origin:50% 53%;transform:rotate(var(--angle))}
+@keyframes float{0%,100%{transform:translateY(-2.4%)}50%{transform:translateY(2.4%)}}
+.robot-wrap{transform-origin:50% 50%;transform:rotate(var(--angle))}
 .robot{position:absolute;inset:0;display:block;width:100%;height:100%;overflow:visible}
-.robot-back{z-index:1;filter:drop-shadow(0 10px 12px #0a052e54)}
+.robot-back{z-index:1;filter:drop-shadow(0 14px 18px #07042278)}
 .robot-front{z-index:3;pointer-events:none}
 .visor-face{
   position:absolute;
-  left:15.95%;top:27.57%;width:68.10%;height:50.81%;
+  left:8.86%;top:16.36%;width:82.27%;height:67.27%;
   z-index:2;
   pointer-events:none;
   overflow:hidden;
-  border-radius:42% / 44%;
-  clip-path:url(#visor-clip);
+  border-radius:7.8% / 15.2%;
 }
 .official-face-canvas{display:block;width:100%;height:100%}
 
-.zz{display:none;position:absolute;top:11%;left:1%;color:var(--tint);font:700 clamp(14px,2.5vw,36px)/1 var(--font);text-shadow:0 0 14px var(--tint);transform:rotate(-15deg);z-index:4;pointer-events:none}
+.zz{display:none;position:absolute;top:-5%;left:2%;color:var(--tint);font:700 clamp(14px,2.4vw,34px)/1 var(--font);text-shadow:0 0 14px var(--tint);transform:rotate(-15deg);z-index:4;pointer-events:none}
 .zz i,.zz b{position:absolute;bottom:71%;right:64%;font-style:normal;font-size:.82em}
 .zz b{bottom:139%;right:116%;font-size:.62em}
-.amber .zz{left:auto;right:-2%;top:15%;transform:rotate(9deg)}
+.amber .zz{left:auto;right:2%;top:-3%;transform:rotate(9deg)}
 .amber .zz i,.amber .zz b{right:auto;left:78%}
 .amber .zz b{left:150%}
 .sleep .zz{display:block;animation:slumber 1.5s ease-in-out infinite}
@@ -393,8 +392,8 @@ dialog::backdrop{background:#060418a6;backdrop-filter:blur(12px)}
   nav a:hover{background:#ffffff12}
   .logo{font-size:22px;gap:7px}
   .download{height:40px;padding-inline:15px;font-size:14px}
-  .pet{width:min(40vw,42svh)}
-  .duo{gap:0}
+  .pet{width:min(43vw,46svh)}
+  .duo{gap:2vw}
   .headline{top:16.8%}
   h1{font-size:min(12vw,12.8svh)}
   .planet{right:2%;top:27%;width:12vw}
@@ -440,8 +439,8 @@ dialog::backdrop{background:#060418a6;backdrop-filter:blur(12px)}
   h1{font-size:14vw}
   .headline p{font-size:clamp(15.5px,4.3vw,20px);width:80%;max-width:320px;margin:12px auto 0;line-height:1.45;text-wrap:balance}
   .planet{width:18vw;top:11%;right:5.2%}
-  .duo{width:100%;top:53%}
-  .pet{width:48vw}
+  .duo{width:100%;top:54.5%;gap:2.2vw;padding-inline:2vw}
+  .pet{width:46.5vw}
   .hero-bottom{top:75.5%;gap:20px}
   .actions{gap:9px;width:100%;padding-inline:10px}
   .hero .actions .pill{padding-inline:clamp(12px,4vw,22px);height:47px;gap:6px;font-size:clamp(13px,3.45vw,15.5px)}
