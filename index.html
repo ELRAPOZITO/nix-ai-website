@@ -1,106 +1,976 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#100e1c"><meta name="description" content="Meet NIX.AI, your local AI companion for Android. Intelligence, personality and privacy."><title>NIX.AI — Your local AI companion</title>
-<link rel="stylesheet" href="./style.css">
-<link rel="icon" href="./assets/nix-icon.png" type="image/png">
-<link rel="canonical" href="https://nix-ai.pages.dev/">
-<meta property="og:type" content="website">
-<meta property="og:title" content="NIX.AI — Your local AI companion">
-<meta property="og:description" content="Intelligence. Personality. Privacy. Meet NIX.AI for Android.">
-<meta property="og:url" content="https://nix-ai.pages.dev/">
-<meta property="og:image" content="https://nix-ai.pages.dev/assets/nix-share.png">
-<meta property="og:image:alt" content="The glowing golden eyes of NIX.AI">
-<meta name="twitter:card" content="summary_large_image">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090920">
+  <meta name="description" content="Conheça o NIX e a Amber: companheiros de inteligência artificial local-first com os motores faciais oficiais do aplicativo, privacidade e código aberto (GPL-3.0).">
+  <title>NIX &amp; Amber — Companheiros de IA locais</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./duo-phone.css">
+  <link rel="icon" href="./assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./assets/nix-icon.png">
+  <link rel="canonical" href="https://nix-ai.pages.dev/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NIX &amp; Amber — Companheiros de IA locais">
+  <meta property="og:description" content="Inteligência, personalidade e privacidade com os motores faciais oficiais do NIX e da Amber.">
+  <meta property="og:url" content="https://nix-ai.pages.dev/">
+  <meta property="og:image" content="https://nix-ai.pages.dev/assets/nix-share.png">
+  <meta property="og:image:alt" content="NIX e Amber — companheiros de inteligência artificial local">
+  <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<a href="#home" class="skip" data-text="skip">Skip to content</a>
-<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
-<symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.9c0-1.1-.4-1.7-.9-2.1 3-.3 6.2-1.5 6.2-6.8 0-1.5-.5-2.7-1.4-3.6.2-.4.6-1.8-.2-3.6 0 0-1.1-.4-3.7 1.4a13 13 0 0 0-6.7 0C5.7 1.6 4.6 2 4.6 2c-.8 1.8-.4 3.2-.2 3.6A5.2 5.2 0 0 0 3 9.2c0 5.3 3.2 6.5 6.2 6.8-.5.4-.9 1.2-.9 2.1V22"/></symbol>
-<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
-<symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
-<symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-3.8 8-10V5l-8-3-8 3v7c0 6.2 8 10 8 10zM8.5 12l2.2 2.2 4.8-5"/></symbol>
-<symbol id="audio" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
-<symbol id="sparkles" viewBox="0 0 24 24"><path d="M12 3c1 5 3 7 8 9-5 2-7 4-8 9-1-5-3-7-8-9 5-2 7-4 8-9zM20 2v6m-3-3h6M3 17v5m-2.5-2.5h5"/></symbol>
-</defs></svg>
-<header><nav class="wrap" aria-label="Main navigation" data-label="navigation"><a href="#home" class="brand">NIX.AI</a><div class="navlinks"><a href="#features" data-text="features">Features</a><a href="#download" data-text="download">Download</a><a aria-label="NIX.AI on GitHub" data-label="github" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop" target="_blank" rel="noopener noreferrer"><svg class="icon" style="color:#fff0b1"><use href="#github"/></svg></a><select id="locale" aria-label="Language" data-label="language">
-<option value="en">EN</option><option value="pt-BR">PT-BR</option>
-</select></div></nav></header>
-<main id="home" class="wrap"><section class="hero" aria-labelledby="headline">
-<div class="face-stage"><svg id="nixFace" viewBox="0 0 360 235" role="img" aria-label="The animated golden face of NIX" data-label="face" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF8DB"/><stop offset="1" stop-color="#FFE89B"/></linearGradient><filter id="soft" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="14"/></filter><filter id="near" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="4"/></filter>
-<g id="geometry"><rect id="leftEye" x="89" y="37" width="65" height="100" rx="22"/><rect id="rightEye" x="206" y="37" width="65" height="100" rx="22"/><path id="mouth" d="M168 165 C165 165 165 166 165 168 C165 170 166 171 168 171 C176 171 184 171 192 171 C194 171 195 170 195 168 C195 166 195 165 192 165 C184 165 176 165 168 165 Z"/><g id="stars" opacity="0" transform="translate(51 60) scale(.01) translate(-51 -60)"><path d="M63 21 Q67 38 85 43 Q67 47 63 64 Q59 47 42 43 Q59 38 63 21Z"/><path d="M39 64 L44 75 L55 80 L44 85 L39 96 L34 85 L23 80 L34 75Z"/></g></g></defs>
-<g id="face-art"><use href="#geometry" fill="#FBB84A" filter="url(#soft)" opacity=".65"/><use href="#geometry" fill="#FFC64D" filter="url(#near)" opacity=".4"/><use href="#geometry" fill="url(#gold)"/><g id="accessories"></g></g>
-</svg></div>
-<p class="eyebrow" data-text="eyebrow">YOUR LOCAL AI COMPANION</p><h1 id="headline" data-text="headline">More than a chatbot.</h1><p class="subtitle" data-text="subtitle">Intelligence. Personality. Privacy.</p>
-<div class="actions"><a class="btn primary" href="#download"><svg class="icon"><use href="#icon-download"/></svg><span data-text="downloadNix">Download NIX</span></a><button class="btn" id="hello" type="button" aria-pressed="false">Say hello 👋</button></div><p class="hint" id="hint" aria-live="polite">Say hello to NIX.</p>
-</section>
-<section class="section features" id="features"><h2 data-text="meet">Meet your new companion.</h2><div class="grid">
-<article class="feature"><svg class="icon"><use href="#cpu"/></svg><h3 data-text="localTitle">Local AI</h3><p data-text="localText">Intelligence that runs on your device.</p></article>
-<article class="feature"><svg class="icon"><use href="#shield"/></svg><h3 data-text="privacyFeatureTitle">Privacy</h3><p data-text="privacyFeatureText">Stay in control of your data.</p></article>
-<article class="feature"><svg class="icon"><use href="#audio"/></svg><h3 data-text="voiceTitle">Voice &amp; Vision</h3><p data-text="voiceText">Interact through voice and vision.</p></article>
-<article class="feature"><svg class="icon"><use href="#sparkles"/></svg><h3 data-text="kawaiiTitle">Kawaii Engine</h3><p data-text="kawaiiText">Expressive animations with personality.</p></article>
-</div></section>
-<section class="section editions" id="download"><h2 data-text="edition">Choose your edition</h2><div class="grid"><article class="edition"><h3 data-text="npuTitle">NPU Edition</h3><p data-text="npuText">Compatible Qualcomm devices</p><small class="size" id="npu-size">698 MB</small><a class="btn" id="npu" aria-label="Download NPU Edition" data-label="npuDownload" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-NPU-arm64.apk" target="_blank" rel="noopener noreferrer"><span data-text="download">Download</span> <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a></article><article class="edition"><h3 data-text="universalTitle">Universal Edition</h3><p data-text="universalText">ARM64 · CPU inference</p><small class="size" id="universal-size">742 MB</small><a class="btn" id="universal" aria-label="Download Universal Edition" data-label="universalDownload" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-Universal-arm64.apk" target="_blank" rel="noopener noreferrer"><span data-text="download">Download</span> <svg class="icon" aria-hidden="true"><use href="#icon-download"/></svg></a></article></div><p class="footnote"><span data-text="beta">Android ARM64 · Public Beta. Check device compatibility in the release notes.</span><br>
-<span id="release-info">1.20.0 · Build 58 · Dec 10, 2026</span><br>
-<a id="notes" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/tag/v1.20.0" data-text="releaseNotes">Release notes</a>
-<span aria-hidden="true"> · </span><a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/latest" data-text="latest">Latest release</a>
-<span aria-hidden="true"> · </span><a id="compatibility" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/COMPATIBILITY.md" data-text="compatibility">Compatibility guide</a></p></section>
+<a href="#inicio" class="skip" data-text="skip">Ir para o conteúdo</a>
 
-<section class="section extras" id="studio" aria-labelledby="studio-title">
-  <details id="studio-panel">
-    <summary id="studio-title">Kawaii Studio Online</summary>
-    <p class="studio-note" data-text="studioNote">A visual demo of the expressions. Android AI models run in the app.</p>
-    <div class="studio-face"><svg viewBox="0 0 360 235" role="img" aria-label="The animated golden face of NIX" data-label="face"><use href="#face-art"/></svg></div>
-    <div class="studio-actions">
-      <label><span data-text="expression">Expression</span>
-        <select id="pose">
-          <option value="neutral" data-text="neutral">Neutral</option>
-          <option value="wink" data-text="wink">Wink</option>
-          <option value="wave" data-text="wave">Wave</option>
-          <option value="peace" data-text="peace">Peace sign</option>
-          <option value="celebrate" data-text="celebrate">Celebrate</option>
-          <option value="shy" data-text="shy">Shy</option>
-          <option value="sleep" data-text="sleep">Resting</option>
-          <option value="cool">Cool Charm</option>
-        </select>
-      </label>
-      <label><span data-text="speed">Speed</span>
-        <select id="speed"><option value=".65">0.65×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option></select>
-      </label>
-      <button class="btn" id="play" type="button" data-text="play">Play</button>
-      <button class="btn" id="reset" type="button" data-text="reset">Reset</button>
+<!-- Definições vetoriais compartilhadas (ícones e logotipo) -->
+<svg width="0" height="0" class="definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <symbol id="mark" viewBox="0 0 60 38">
+      <g transform="rotate(-9 18 19)"><rect x="1" y="3" width="33" height="31" rx="12.5" fill="#c3b4ff"/><path d="M12 15v6m10-6v6" stroke="#1b1835" stroke-width="4.5" stroke-linecap="round"/></g>
+      <g transform="rotate(9 41 19)"><rect x="26" y="5" width="33" height="30" rx="12.5" fill="#ffb8d7" stroke="#100e28" stroke-width="2"/><path d="M35 15h5v6c0 3-4 3-4 0v-4l-2-2zm14 0h-5v6c0 3 4 3 4 0v-4l2-2z" fill="#241829"/></g>
+    </symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/></symbol>
+    <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></symbol>
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 0Q13.4 10.6 23 12Q13.4 13.4 12 24Q10.6 13.4 1 12Q10.6 10.6 12 0" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pointer" viewBox="0 0 24 24"><path d="M4 3l6 17 2.8-7.2L20 10 4 3zM14 14l6 6"/></symbol>
+    <symbol id="touch" viewBox="0 0 24 24"><path d="M9 13V5a1.7 1.7 0 0 1 3.4 0v6m0-2q3-2 3 2v1q2-3 3 0v1q3-1 2 3l-1 5H10L4 14q0-3 3-1l2 2M5 8a6 6 0 1 1 11-1"/></symbol>
+    <symbol id="mute" viewBox="0 0 24 24"><path d="M11 4 5.7 9H2.5v6h3.2l5.3 5zM16 9l6 6m-6 0 6-6"/></symbol>
+    <symbol id="sound" viewBox="0 0 24 24"><path d="M11 4 5.7 9H2.5v6h3.2l5.3 5zM15 8q3.5 4 0 8m3-11q6 7 0 14"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 7h18M3 17h18"/></symbol>
+    <symbol id="cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 22s8-3.8 8-10V5l-8-3-8 3v7c0 6.2 8 10 8 10zM8.5 12l2.2 2.2 4.8-5"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><path d="M4 17l6-5-6-5M12 19h8"/></symbol>
+    <symbol id="audio-wave" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-16v20m5-16v12m4-8v4"/></symbol>
+    <symbol id="github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.3-4.3-2.2-6-2.7M15 22v-3.9c0-1.1-.4-1.7-.9-2.1 3-.3 6.2-1.5 6.2-6.8 0-1.5-.5-2.7-1.4-3.6.2-.4.6-1.8-.2-3.6 0 0-1.1-.4-3.7 1.4a13 13 0 0 0-6.7 0C5.7 1.6 4.6 2 4.6 2c-.8 1.8-.4 3.2-.2 3.6A5.2 5.2 0 0 0 3 9.2c0 5.3 3.2 6.5 6.2 6.8-.5.4-.9 1.2-.9 2.1V22"/></symbol>
+    <symbol id="windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 3h8.4v8.4H3zM12.6 3H21v8.4h-8.4zM3 12.6h8.4V21H3zM12.6 12.6H21V21h-8.4z"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M14 4h6v6M10 14 20 4M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5"/></symbol>
+  </defs>
+</svg>
+
+<main>
+<!-- 1. INÍCIO — EXPERIÊNCIA CINEMATOGRÁFICA COM OS MOTORES FACIAIS OFICIAIS -->
+<section class="hero" id="inicio" aria-label="Boas-vindas">
+  <div class="sky" aria-hidden="true">
+    <canvas id="land"></canvas>
+    <div class="nebula"></div>
+    <canvas id="air"></canvas>
+    <svg class="planet" viewBox="0 0 256 154">
+      <defs>
+        <radialGradient id="orb" cx=".8" cy=".98" r=".98"><stop offset=".04" stop-color="#221c4c"/><stop offset=".6" stop-color="#3c336b"/><stop offset=".87" stop-color="#8767b2"/><stop offset="1" stop-color="#ffd4ec"/></radialGradient>
+        <linearGradient id="ring"><stop stop-color="#bc9de3"/><stop offset=".45" stop-color="#e2b2f4"/><stop offset="1" stop-color="#8a6aba"/></linearGradient>
+      </defs>
+      <g transform="rotate(-23 128 77)">
+        <ellipse cx="128" cy="77" rx="111" ry="15" stroke="url(#ring)" fill="none" stroke-width="2"/>
+        <circle cx="128" cy="77" r="56" fill="url(#orb)"/>
+        <path d="M17 77a111 15 0 0 0 222 0" stroke="url(#ring)" fill="none" stroke-width="4"/>
+        <path d="M8 77a120 19 0 0 0 240 0" stroke="url(#ring)" fill="none" stroke-width="1.4"/>
+      </g>
+    </svg>
+  </div>
+
+  <header class="navbar">
+    <a href="#inicio" class="logo" aria-label="NIX e Amber, início"><svg><use href="#mark"/></svg><span class="brand-name"><span class="brand-nix">NIX</span> <span class="brand-and">&amp;</span> <span class="brand-amber">Amber</span></span></a>
+    <nav id="navigation" aria-label="Principal">
+      <a href="#inicio" aria-current="page" data-text="navHome">Início</a>
+      <a href="#assistentes" data-text="navDuo">Dupla</a>
+      <a href="#expression-studio" data-text="navStudio">Expression Studio</a>
+      <a href="#ia-local" data-text="navLocal">IA Local</a>
+      <a href="#downloads" data-text="navDownloads">Downloads</a>
+      <a href="#duvidas" data-text="navFaq">Dúvidas</a>
+    </nav>
+    <div class="header-end">
+      <button type="button" id="locale" class="pill glass locale-btn" aria-label="Alternar idioma para inglês" title="Switch to English">PT-BR</button>
+      <button type="button" class="pill download" data-download><svg class="icon"><use href="#download"/></svg><span data-text="downloadApp">Baixar app</span></button>
+      <button type="button" class="toggle" aria-expanded="false" aria-label="Abrir menu" aria-controls="navigation"><svg class="icon"><use href="#menu"/></svg></button>
     </div>
-    <p class="hint" id="studio-status" aria-live="polite"></p>
-  </details>
+  </header>
+
+  <div class="headline">
+    <h1><span class="brand-nix">NIX</span> <span class="and">&amp;</span> <span class="brand-amber">Amber</span></h1>
+    <p data-text="heroSubtitle">Dois companheiros de IA local-first para o seu dia a dia.</p>
+  </div>
+
+  <div class="duo">
+    <!-- NIX (Celularzinho horizontal estilizado + Motor facial oficial no visor OLED) -->
+    <button type="button" class="pet nix" aria-label="Interagir com o NIX" data-name="NIX" data-persona="nix">
+      <span class="drift">
+        <span class="body">
+          <span class="robot-wrap">
+            <svg class="robot robot-back" viewBox="0 0 440 275" aria-hidden="true">
+              <defs>
+                <linearGradient id="nshell" x1="0.08" y1="0" x2="0.92" y2="1">
+                  <stop offset="0" stop-color="#f6f8ff"/>
+                  <stop offset="0.22" stop-color="#cfe2ff"/>
+                  <stop offset="0.52" stop-color="#9e95ff"/>
+                  <stop offset="0.82" stop-color="#5d4fa8"/>
+                  <stop offset="1" stop-color="#a8c2ff"/>
+                </linearGradient>
+                <linearGradient id="nrim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                  <stop offset="0.45" stop-color="#c6d6ff" stop-opacity=".65"/>
+                  <stop offset="1" stop-color="#8b7ef0" stop-opacity=".85"/>
+                </linearGradient>
+                <radialGradient id="nface" cx="0.5" cy="0.52" r="0.72">
+                  <stop offset="0" stop-color="#070618"/>
+                  <stop offset="0.55" stop-color="#0d0b24"/>
+                  <stop offset="0.88" stop-color="#1d1842"/>
+                  <stop offset="1" stop-color="#382d6e"/>
+                </radialGradient>
+                <radialGradient id="nbottom" cx="0.5" cy="1" r="0.65">
+                  <stop offset="0" stop-color="#9fb8ff" stop-opacity=".46"/>
+                  <stop offset="0.5" stop-color="#8e79ee" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#1a1438" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="nbtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#f2f6ff"/>
+                  <stop offset="1" stop-color="#7c73cc"/>
+                </linearGradient>
+              </defs>
+              <!-- Botões físicos laterais (volume + energia na borda superior) -->
+              <rect x="102" y="19" width="54" height="9" rx="4.5" fill="url(#nbtn)" stroke="#ffffff88" stroke-width="1"/>
+              <rect x="172" y="19" width="32" height="9" rx="4.5" fill="url(#nbtn)" stroke="#ffffff88" stroke-width="1"/>
+              <!-- Corpo metálico arredondado do celular -->
+              <rect x="20" y="26" width="400" height="223" rx="44" fill="url(#nshell)" stroke="url(#nrim)" stroke-width="2.6"/>
+              <!-- Brilho metálico na borda superior e inferior -->
+              <path d="M62 29 H378" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M84 246 H356" stroke="#dbe6ff" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+              <!-- Moldura interna preta -->
+              <rect x="30" y="36" width="380" height="203" rx="35" fill="#0b091c" stroke="#2c2459" stroke-width="2"/>
+              <!-- Tela OLED escura -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#nface)"/>
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#nbottom)"/>
+            </svg>
+
+            <span class="visor-face">
+              <canvas id="hero-face-nix" class="official-face-canvas" width="440" height="230" aria-hidden="true"></canvas>
+            </span>
+
+            <svg class="robot robot-front" viewBox="0 0 440 275" aria-hidden="true">
+              <defs>
+                <linearGradient id="nshine" x1="0" y1="0" x2="0.65" y2="0.9">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+                  <stop offset="0.38" stop-color="#dbe4ff" stop-opacity=".07"/>
+                  <stop offset="0.68" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="nphoneclip"><rect x="39" y="45" width="362" height="185" rx="28"/></clipPath>
+              </defs>
+              <g clip-path="url(#nphoneclip)">
+                <!-- Reflexo diagonal de vidro OLED -->
+                <path d="M39 45 H275 L155 230 H39 Z" fill="url(#nshine)"/>
+                <path d="M68 50 H188" stroke="#ffffff" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Barra discreta de gestos na base da tela -->
+                <rect x="176" y="218" width="88" height="3.6" rx="1.8" fill="#e2e8ff" opacity=".28"/>
+                <!-- Câmera frontal punch-hole na borda esquerda -->
+                <circle cx="55" cy="137.5" r="5.6" fill="#05040d" stroke="#302b52" stroke-width="1.2"/>
+                <circle cx="53.6" cy="136.1" r="1.5" fill="#9bc5ff" opacity=".55"/>
+              </g>
+              <!-- Borda interna sutil do vidro -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="none" stroke="#dce5ff" stroke-opacity=".14" stroke-width="1.2"/>
+            </svg>
+          </span>
+        </span>
+        <span class="zz" aria-hidden="true">z <i>z</i> <b>Z</b></span>
+      </span>
+    </button>
+
+    <!-- AMBER (Celularzinho horizontal estilizado + Motor facial oficial no visor OLED) -->
+    <button type="button" class="pet amber" aria-label="Interagir com a Amber" data-name="Amber" data-persona="amber">
+      <span class="drift">
+        <span class="body">
+          <span class="robot-wrap">
+            <svg class="robot robot-back" viewBox="0 0 440 275" aria-hidden="true">
+              <defs>
+                <linearGradient id="ashell" x1="0.08" y1="0" x2="0.92" y2="1">
+                  <stop offset="0" stop-color="#fff8fc"/>
+                  <stop offset="0.22" stop-color="#ffd9ec"/>
+                  <stop offset="0.54" stop-color="#f688b7"/>
+                  <stop offset="0.84" stop-color="#9e4276"/>
+                  <stop offset="1" stop-color="#ffb5d5"/>
+                </linearGradient>
+                <linearGradient id="arim" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".95"/>
+                  <stop offset="0.45" stop-color="#ffd5e8" stop-opacity=".68"/>
+                  <stop offset="1" stop-color="#e372a6" stop-opacity=".85"/>
+                </linearGradient>
+                <radialGradient id="aface" cx="0.5" cy="0.52" r="0.72">
+                  <stop offset="0" stop-color="#090616"/>
+                  <stop offset="0.55" stop-color="#130b22"/>
+                  <stop offset="0.88" stop-color="#291538"/>
+                  <stop offset="1" stop-color="#4d2457"/>
+                </radialGradient>
+                <radialGradient id="abottom" cx="0.5" cy="1" r="0.65">
+                  <stop offset="0" stop-color="#ff9ec8" stop-opacity=".46"/>
+                  <stop offset="0.5" stop-color="#f477aa" stop-opacity=".12"/>
+                  <stop offset="1" stop-color="#2c1438" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="abtn" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fff5fa"/>
+                  <stop offset="1" stop-color="#cf6496"/>
+                </linearGradient>
+              </defs>
+              <!-- Botões físicos laterais (espelhados) -->
+              <rect x="284" y="19" width="54" height="9" rx="4.5" fill="url(#abtn)" stroke="#ffffff88" stroke-width="1"/>
+              <rect x="236" y="19" width="32" height="9" rx="4.5" fill="url(#abtn)" stroke="#ffffff88" stroke-width="1"/>
+              <!-- Corpo metálico arredondado do celular -->
+              <rect x="20" y="26" width="400" height="223" rx="44" fill="url(#ashell)" stroke="url(#arim)" stroke-width="2.6"/>
+              <!-- Brilho metálico na borda superior e inferior -->
+              <path d="M62 29 H378" stroke="#ffffff" stroke-opacity=".85" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M84 246 H356" stroke="#ffe0ef" stroke-opacity=".48" stroke-width="2" stroke-linecap="round"/>
+              <!-- Moldura interna preta -->
+              <rect x="30" y="36" width="380" height="203" rx="35" fill="#0d0819" stroke="#4f2454" stroke-width="2"/>
+              <!-- Tela OLED escura -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#aface)"/>
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="url(#abottom)"/>
+            </svg>
+
+            <span class="visor-face">
+              <canvas id="hero-face-amber" class="official-face-canvas" width="440" height="230" aria-hidden="true"></canvas>
+            </span>
+
+            <svg class="robot robot-front" viewBox="0 0 440 275" aria-hidden="true">
+              <defs>
+                <linearGradient id="ashine" x1="0" y1="0" x2="0.65" y2="0.9">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".24"/>
+                  <stop offset="0.38" stop-color="#ffe1f0" stop-opacity=".07"/>
+                  <stop offset="0.68" stop-color="#ffffff" stop-opacity="0"/>
+                </linearGradient>
+                <clipPath id="aphoneclip"><rect x="39" y="45" width="362" height="185" rx="28"/></clipPath>
+              </defs>
+              <g clip-path="url(#aphoneclip)">
+                <!-- Reflexo diagonal de vidro OLED -->
+                <path d="M39 45 H275 L155 230 H39 Z" fill="url(#ashine)"/>
+                <path d="M68 50 H188" stroke="#ffffff" stroke-opacity=".42" stroke-width="2.4" stroke-linecap="round"/>
+                <!-- Barra discreta de gestos na base da tela -->
+                <rect x="176" y="218" width="88" height="3.6" rx="1.8" fill="#ffe4f2" opacity=".28"/>
+                <!-- Câmera frontal punch-hole na borda direita -->
+                <circle cx="385" cy="137.5" r="5.6" fill="#07040e" stroke="#4a2852" stroke-width="1.2"/>
+                <circle cx="383.6" cy="136.1" r="1.5" fill="#ffb8d9" opacity=".55"/>
+              </g>
+              <!-- Borda interna sutil do vidro -->
+              <rect x="39" y="45" width="362" height="185" rx="28" fill="none" stroke="#ffe1f1" stroke-opacity=".15" stroke-width="1.2"/>
+            </svg>
+          </span>
+        </span>
+        <span class="zz" aria-hidden="true">z <i>z</i> <b>Z</b></span>
+      </span>
+    </button>
+  </div>
+
+  <div id="particles" aria-hidden="true"></div>
+
+  <div class="hero-bottom">
+    <div class="actions">
+      <a class="pill primary" href="#assistentes"><span data-text="ctaMeet">Conheça a dupla</span><svg class="icon"><use href="#down"/></svg></a>
+      <button type="button" class="pill glass" id="replay"><svg class="icon"><use href="#repeat"/></svg><span data-text="ctaReplay">Rever despertar</span></button>
+    </div>
+    <div class="hint">
+      <span class="mouse"><svg class="icon"><use href="#pointer"/></svg><span data-text="hintMouse">Mova o mouse e clique nos personagens</span></span>
+      <span class="finger"><svg class="icon"><use href="#touch"/></svg><span data-text="hintTouch">Toque neles ou deslize o dedo</span></span>
+    </div>
+  </div>
+
+  <button type="button" id="audio" aria-label="Ativar som" title="Ativar som" aria-pressed="false"><svg class="icon"><use href="#mute"/></svg></button>
 </section>
-<section class="section gallery" id="gallery" aria-labelledby="gallery-title">
-  <h2 id="gallery-title" data-text="gallery">Gallery</h2>
-  <details>
-    <summary data-text="screenshots">App screenshots</summary>
-    <div class="grid gallery-grid">
-      <figure><img src="./assets/awake.webp" width="1200" height="560" loading="lazy" decoding="async" alt="NIX on its main screen" data-alt="awake"><figcaption data-text="awake">Main screen</figcaption></figure>
-      <figure><img src="./assets/chat.webp" width="1200" height="560" loading="lazy" decoding="async" alt="NIX with its side chat open" data-alt="chat"><figcaption data-text="chat">Side chat</figcaption></figure>
-      <figure><img src="./assets/menu.webp" width="1200" height="560" loading="lazy" decoding="async" alt="NIX quick menu" data-alt="menu"><figcaption data-text="menu">Quick menu</figcaption></figure>
-      <figure><img src="./assets/rest.webp" width="1200" height="560" loading="lazy" decoding="async" alt="NIX resting with its eyes closed" data-alt="rest"><figcaption data-text="rest">Sleeping Mode</figcaption></figure>
+
+<!-- 2. CONHEÇA A DUPLA (Com celular Android interativo + personalização de cores ao vivo) -->
+<section class="explore" id="assistentes" aria-labelledby="dupla" data-who="amber" data-orient="vertical">
+  <div class="wrap">
+    <div class="copy">
+      <div class="eyebrow"><svg class="icon"><use href="#spark"/></svg><span data-text="duoEyebrow">Os assistentes</span></div>
+      <h2 id="dupla" data-text="duoTitle">Conheça a dupla</h2>
+      <div class="choices" role="group" aria-label="Escolha o assistente">
+        <button type="button" data-choose="nix" aria-pressed="false">NIX</button>
+        <button type="button" data-choose="amber" aria-pressed="true">Amber</button>
+      </div>
+      <div class="bio" aria-live="polite">
+        <div id="about-nix" hidden>
+          <h3 data-text="nixHeadline">Curioso, inteligente e focado.</h3>
+          <p data-text="nixBio">O NIX combina olhos retangulares arredondados, física orgânica de molas, Thinking Mode 3.0 e paleta lilás/creme oficial. Conversa offline com modelos locais, abre ferramentas no NIX Code e consulta a web somente quando você autoriza.</p>
+        </div>
+        <div id="about-amber">
+          <h3 data-text="amberHeadline">Carinhosa, expressiva e acolhedora.</h3>
+          <p data-text="amberBio">A Amber traz olhos rosa pastel com o delineado característico nos cantos superiores, Ambient Glow suave, Micro-IA facial embutida e gestos kawaii originais do aplicativo. Acompanha seu dia a dia, tarefas e código com personalidade viva.</p>
+        </div>
+      </div>
+
+      <!-- Controles rápidos sincronizados com as Configurações do celular -->
+      <div class="duo-customizer" aria-label="Personalização de cores ao vivo">
+        <div class="duo-cust-head">
+          <span class="duo-cust-title" data-text="duoCustomize">Personalizar cores</span>
+          <div class="duo-cust-pills">
+            <button type="button" class="duo-mini-btn" data-wall-mode="light" aria-pressed="true" data-text="duoWallLight">Luz</button>
+            <button type="button" class="duo-mini-btn" data-wall-mode="silk" aria-pressed="false" data-text="duoWallSilk">Seda</button>
+            <button type="button" class="duo-mini-btn" data-orient="vertical" aria-pressed="true" data-text="duoPortrait">Retrato</button>
+            <button type="button" class="duo-mini-btn" data-orient="horizontal" aria-pressed="false" data-text="duoLandscape">Paisagem</button>
+          </div>
+        </div>
+        <div class="duo-swatch-row" role="group" aria-label="Cor dos olhos">
+          <span class="duo-swatch-label" data-text="duoEyeColor">Cor dos olhos</span>
+          <div class="duo-swatches">
+            <button type="button" class="duo-swatch" data-eye-preset="rose" aria-label="Olhos rosa pastel" aria-pressed="true"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="lilac" aria-label="Olhos lilás" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="gold" aria-label="Olhos dourados" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="blue" aria-label="Olhos azuis" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-eye-preset="mint" aria-label="Olhos menta" aria-pressed="false"></button>
+            <label class="duo-swatch-custom eye-custom-wrap" title="Cor personalizada dos olhos">
+              <input type="color" class="eye-color-input" aria-label="Cor personalizada dos olhos" value="#ffadc7">
+            </label>
+          </div>
+        </div>
+        <div class="duo-swatch-row" id="duo-bg-swatch-row" role="group" aria-label="Cor da luz de fundo">
+          <span class="duo-swatch-label" data-text="duoBgColor">Cor da luz</span>
+          <div class="duo-swatches">
+            <button type="button" class="duo-swatch" data-tint="#f384ac" aria-label="Luz rosa" aria-pressed="true"></button>
+            <button type="button" class="duo-swatch" data-tint="#9c83ff" aria-label="Luz lilás" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-tint="#277aff" aria-label="Luz azul" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-tint="#39bfae" aria-label="Luz menta" aria-pressed="false"></button>
+            <button type="button" class="duo-swatch" data-tint="#eea450" aria-label="Luz dourada" aria-pressed="false"></button>
+            <label class="duo-swatch-custom tint-custom-wrap" title="Cor personalizada da luz de fundo">
+              <input type="color" class="tint-color-input" aria-label="Cor personalizada da luz de fundo" value="#f384ac">
+            </label>
+          </div>
+        </div>
+        <p class="duo-hint" data-text="duoTryHint">Toque no rostinho, abra o chat, a agenda ou toque em ⚙ no aparelho para testar tudo ao vivo.</p>
+      </div>
+
+      <a class="pill primary" href="#downloads"><svg class="icon"><use href="#download"/></svg><span data-text="ctaDownloadAndroid">Ver downloads oficiais</span></a>
     </div>
-  </details>
-  <details>
-    <summary data-text="artwork">Promotional artwork</summary>
-    <div class="grid gallery-grid">
-      <figure><img src="./assets/ambient.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Approved golden Ambient Glow illustration" data-alt="ambient"><figcaption data-text="ambient">Ambient Glow illustration</figcaption></figure>
-      <figure><img src="./assets/app-icon.webp" width="700" height="700" loading="lazy" decoding="async" alt="Official dark and golden NIX.AI icon" data-alt="appIcon"><figcaption data-text="appIcon">Official app icon</figcaption></figure>
+
+    <div class="demo">
+      <span class="orbit"></span>
+      <span class="orbit two"></span>
+      <div id="nix-welcome">
+        <div class="na-stage">
+          <div class="na-phone" data-theme="rose" data-direction="vertical" data-light="on" aria-label="Prévia interativa do NIX Amber no Android">
+            <div class="na-screen">
+              <!-- Papel de parede de seda (visível quando o fundo translúcido é desativado) -->
+              <svg class="na-silk" viewBox="0 0 800 390" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="na-bronze" x1="0" x2=".9" y1=".7" y2=".2">
+                    <stop stop-color="var(--tone-8)"/>
+                    <stop offset=".38" stop-color="var(--tone-32)"/>
+                    <stop offset=".7" stop-color="var(--tone-43)"/>
+                    <stop offset=".94" stop-color="var(--tone-31)"/>
+                    <stop offset="1" stop-color="var(--tone-19)"/>
+                  </linearGradient>
+                  <linearGradient id="na-coil" x1=".25" y1=".15" x2=".65" y2=".96">
+                    <stop stop-color="var(--tone-48)"/>
+                    <stop offset=".1" stop-color="var(--tone-40)"/>
+                    <stop offset=".42" stop-color="var(--tone-35)"/>
+                    <stop offset="1" stop-color="var(--tone-12)"/>
+                  </linearGradient>
+                  <linearGradient id="na-gold" x1=".01" y1=".5" x2=".97" y2=".65">
+                    <stop stop-color="var(--tone-17)"/>
+                    <stop offset=".25" stop-color="var(--tone-36)"/>
+                    <stop offset=".61" stop-color="var(--tone-45)"/>
+                    <stop offset=".91" stop-color="var(--tone-50)"/>
+                    <stop offset="1" stop-color="var(--tone-37)"/>
+                  </linearGradient>
+                  <linearGradient id="na-fold" x1=".42" y1="0" x2=".35" y2="1">
+                    <stop stop-color="var(--tone-49)"/>
+                    <stop offset=".065" stop-color="var(--tone-44)"/>
+                    <stop offset=".28" stop-color="var(--tone-38)"/>
+                    <stop offset=".69" stop-color="var(--tone-26)"/>
+                    <stop offset="1" stop-color="var(--tone-11)"/>
+                  </linearGradient>
+                  <linearGradient id="na-satin" x1=".8" y1=".7" x2=".14" y2=".2">
+                    <stop stop-color="var(--tone-16)"/>
+                    <stop offset=".42" stop-color="var(--tone-28)"/>
+                    <stop offset=".84" stop-color="var(--tone-42)"/>
+                    <stop offset="1" stop-color="var(--tone-57)"/>
+                  </linearGradient>
+                  <linearGradient id="na-hair" x1=".32" y1=".15" x2="1" y2=".85">
+                    <stop stop-color="var(--tone-61)"/>
+                    <stop offset=".48" stop-color="var(--tone-56)" stop-opacity=".45"/>
+                    <stop offset="1" stop-color="var(--tone-46)" stop-opacity=".08"/>
+                  </linearGradient>
+                  <radialGradient id="na-shade" cx=".5" cy=".39" r=".65">
+                    <stop stop-color="var(--tone-5)"/>
+                    <stop offset=".42" stop-color="var(--tone-9)" stop-opacity=".84"/>
+                    <stop offset=".85" stop-color="var(--tone-6)" stop-opacity=".16"/>
+                    <stop offset="1" stop-color="var(--tone-8)" stop-opacity=".36"/>
+                  </radialGradient>
+                </defs>
+                <g stroke="url(#na-hair)" stroke-width=".8">
+                  <path fill="url(#na-bronze)" d="M-42 82C70 46 115 75 160 172S320 339 436 436H-42Z"/>
+                  <path fill="url(#na-satin)" d="M-50 145C21 62 88 72 127 122C47 68 101 277 268 438H-50Z"/>
+                  <path fill="url(#na-gold)" d="M-21 212C16 127 70 95 104 104C49 127 85 282 216 423H-21Z"/>
+                  <path fill="url(#na-coil)" d="M-40 116C103 107 75 286 243 361L334 430H-40Z"/>
+                  <path fill="url(#na-fold)" d="M-40 180C41 130 120 297 203 335S377 352 440 433H-40Z"/>
+                  <path fill="url(#na-satin)" d="M-40 288C67 178 198 199 225 260C155 198 114 370 308 430H-40Z"/>
+                  <path fill="url(#na-bronze)" d="M-60 313C62 272 141 226 181 236C134 242 36 340 89 436H-60Z"/>
+                  <path fill="url(#na-fold)" d="M-42 265C94 346 169 306 239 335S277 385 352 421H-42Z"/>
+                  <path fill="url(#na-bronze)" d="M840 36C716 8 652 63 626 157S529 347 360 415H840Z"/>
+                  <path fill="url(#na-gold)" d="M852 72C614 3 730 260 559 305C659 213 536 23 852 72Z"/>
+                  <path fill="url(#na-coil)" d="M829 60C718 43 708 144 669 202C624 274 501 305 431 414H829Z"/>
+                  <path fill="url(#na-bronze)" d="M865 188C788 79 709 104 667 189C724 116 753 279 567 402H865Z"/>
+                  <path fill="url(#na-satin)" d="M863 214C712 92 734 137 687 242S559 308 453 421H863Z"/>
+                  <path fill="url(#na-fold)" d="M833 128C753 117 732 202 696 258C651 331 565 315 505 420H833Z"/>
+                  <path fill="url(#na-gold)" d="M550 411C588 282 695 183 781 201C678 200 728 397 708 431Z"/>
+                  <path fill="url(#na-bronze)" d="M872 229C742 143 682 255 660 301S602 367 558 413H872Z"/>
+                  <path fill="url(#na-fold)" d="M841 247C691 291 724 164 582 200C513 218 546 324 452 363S340 391 312 419H841Z"/>
+                  <path fill="url(#na-satin)" d="M818 210C729 344 641 205 582 200C688 241 608 372 470 411H818Z"/>
+                  <path fill="url(#na-coil)" d="M817 312C650 217 533 366 374 410H817Z"/>
+                  <path fill="url(#na-bronze)" d="M839 282C696 300 596 383 543 410H839Z"/>
+                </g>
+                <path fill="url(#na-shade)" d="M0 0H800V390H0Z"/>
+              </svg>
+
+              <!-- Fundo translúcido luminoso animado (padrão rosa na Amber) -->
+              <div class="na-light" aria-hidden="true">
+                <div class="na-halo"></div>
+                <div class="na-reflexo"></div>
+              </div>
+              <div class="na-cam" aria-hidden="true"></div>
+
+              <div class="na-app">
+                <header>
+                  <button type="button" data-go="menu" aria-label="Menu" class="na-circle">
+                    <svg data-lucide="menu" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16"/><path d="M4 12h16"/><path d="M4 19h16"/></svg>
+                  </button>
+                  <button type="button" data-go="choose" class="na-brand" aria-label="NIX Amber, trocar assistente">
+                    <b>Amber</b><span></span><svg data-lucide="chevron-down" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <span class="na-space"></span>
+                  <button type="button" data-go="engine" class="na-engine">
+                    <em></em><span>Local</span><svg data-lucide="chevron-down" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </button>
+                  <button type="button" data-go="settings" class="na-circle" aria-label="Configurações">
+                    <svg data-lucide="settings" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+                  </button>
+                </header>
+
+                <div class="na-body">
+                  <div class="na-idle">
+                    <button type="button" class="na-face" aria-label="Amber, trocar expressão" data-go="next">
+                      <canvas id="duo-phone-canvas-amber" class="na-face-canvas" width="320" height="204" aria-hidden="true"></canvas>
+                      <canvas id="duo-phone-canvas-nix" class="na-face-canvas" width="320" height="204" aria-hidden="true" hidden></canvas>
+                    </button>
+                    <div class="na-status" aria-live="polite">Vamos cuidar do seu dia?</div>
+                    <div class="na-wave" hidden aria-label="Exemplo de entrada por voz">
+                      <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                    </div>
+                  </div>
+                </div>
+
+                <nav aria-label="Atalhos da Amber">
+                  <button type="button" data-go="chat" aria-label="Conversa">
+                    <svg data-lucide="message-circle" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>
+                    <span>Conversa</span>
+                  </button>
+                  <button type="button" data-go="agenda" aria-label="Agenda">
+                    <svg data-lucide="calendar-days" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></svg>
+                    <span>Agenda</span>
+                  </button>
+                  <button type="button" data-go="voice" aria-label="Prévia da conversa por voz" aria-pressed="false">
+                    <svg data-lucide="mic" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19v3"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><rect x="9" y="2" width="6" height="13" rx="3"/></svg>
+                    <svg data-lucide="audio-lines" aria-hidden="true" hidden class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10v3"/><path d="M6 6v11"/><path d="M10 3v18"/><path d="M14 8v7"/><path d="M18 5v13"/><path d="M22 10v3"/></svg>
+                  </button>
+                  <button type="button" data-go="house" aria-label="Casa">
+                    <svg data-lucide="house" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                    <span>Casa</span>
+                  </button>
+                  <button type="button" data-go="faces" aria-label="Expressões">
+                    <svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>
+                    <span>Expressões</span>
+                  </button>
+                </nav>
+
+                <!-- Painéis interativos do app -->
+                <div class="na-page" hidden>
+                  <div class="na-pagebar">
+                    <button type="button" data-go="home" class="na-circle" aria-label="Voltar">
+                      <svg data-lucide="arrow-left" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+                    </button>
+                    <strong></strong>
+                  </div>
+                  <div class="na-content">
+                    <div data-panel="chat" hidden>
+                      <div class="na-thread" aria-live="polite">
+                        <div class="mine" data-sample="true">Amber, o que tenho hoje?</div>
+                        <div class="hers">Às 16h tem revisão do projeto. Depois, seu fim de tarde está livre!</div>
+                      </div>
+                      <form>
+                        <input maxlength="160" placeholder="Mensagem para a Amber" aria-label="Sua mensagem de exemplo" autocomplete="off">
+                        <button aria-label="Enviar exemplo" type="submit">
+                          <svg data-lucide="arrow-up" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                        </button>
+                      </form>
+                    </div>
+
+                    <div data-panel="menu" hidden>
+                      <button type="button" data-go="chat"><svg data-lucide="message-circle" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/></svg>Conversa</button>
+                      <button type="button" data-go="agenda"><svg data-lucide="calendar-days" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></svg>Agenda</button>
+                      <button type="button" data-go="house"><svg data-lucide="house" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Minha casa</button>
+                      <button type="button" data-go="faces"><svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Expressões</button>
+                      <button type="button" data-go="engine"><svg data-lucide="cpu" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>Inteligência</button>
+                      <button type="button" data-go="settings"><svg data-lucide="settings" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/></svg>Configurações</button>
+                    </div>
+
+                    <div data-panel="agenda" hidden>
+                      <div class="na-line"><time>09:00</time><s>Planejar a semana</s><svg data-lucide="check" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div>
+                      <div class="na-line"><time>16:00</time>Revisão do projeto</div>
+                      <div class="na-line"><time>18:00</time>Tempo livre</div>
+                    </div>
+
+                    <div data-panel="house" hidden>
+                      <button type="button" data-appliance aria-pressed="true"><svg data-lucide="lamp" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12v6"/><path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z"/><path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z"/></svg>Luz da sala<small>Ligada</small></button>
+                      <button type="button" data-appliance aria-pressed="false"><svg data-lucide="lightbulb" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg>Luz do quarto<small>Desligada</small></button>
+                      <button type="button" data-appliance aria-pressed="false"><svg data-lucide="tv" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 2-5 5-5-5"/><rect width="20" height="15" x="2" y="7" rx="2"/></svg>TV da sala<small>Desligada</small></button>
+                    </div>
+
+                    <div data-panel="faces" hidden>
+                      <button type="button" data-pose="neutra" aria-pressed="true"><svg data-lucide="meh" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="8" x2="16" y1="15" y2="15"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Neutra</button>
+                      <button type="button" data-pose="feliz" aria-pressed="false"><svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Feliz</button>
+                      <button type="button" data-pose="piscada" aria-pressed="false"><svg data-lucide="sparkles" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>Piscadinha</button>
+                      <button type="button" data-pose="timida" aria-pressed="false"><svg data-lucide="heart" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg>Tímida</button>
+                      <button type="button" data-pose="risada" aria-pressed="false"><svg data-lucide="laugh" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M18 13a6 6 0 0 1-6 5 6 6 0 0 1-6-5h12Z"/><line x1="9" x2="9.01" y1="9" y2="9"/><line x1="15" x2="15.01" y1="9" y2="9"/></svg>Risada</button>
+                      <button type="button" data-pose="curiosa" aria-pressed="false"><svg data-lucide="search" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Curiosa</button>
+                    </div>
+
+                    <div data-panel="engine" hidden>
+                      <button type="button" data-engine="Local" aria-pressed="true"><svg data-lucide="cpu" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="8" y="8" width="8" height="8" rx="1"/></svg>NIX Local<small>GGUF</small></button>
+                      <button type="button" data-engine="Auto" aria-pressed="false"><svg data-lucide="wand-sparkles" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.21 1.21 0 0 0 1.72 0L21.64 5.36a1.21 1.21 0 0 0 0-1.72"/></svg>Automático</button>
+                      <button type="button" data-engine="Ultra" aria-pressed="false"><svg data-lucide="cloud" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>NIX Ultra<small>Conceito</small></button>
+                    </div>
+
+                    <div data-panel="settings" hidden>
+                      <button type="button" data-go="choose"><svg data-lucide="smile" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/></svg>Assistente<small>Amber</small><svg data-lucide="chevron-right" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+                      <div class="na-line na-tints" role="group" aria-label="Cor dos olhos">
+                        <span>Olhos</span>
+                        <div class="na-colors">
+                          <button type="button" data-eye-preset="rose" aria-label="Rosa" aria-pressed="true"></button>
+                          <button type="button" data-eye-preset="lilac" aria-label="Lilás" aria-pressed="false"></button>
+                          <button type="button" data-eye-preset="gold" aria-label="Dourado" aria-pressed="false"></button>
+                          <button type="button" data-eye-preset="blue" aria-label="Azul" aria-pressed="false"></button>
+                          <button type="button" data-eye-preset="mint" aria-label="Menta" aria-pressed="false"></button>
+                          <label class="na-custom eye-custom-wrap"><input type="color" class="eye-color-input" aria-label="Cor personalizada dos olhos" value="#ffadc7"></label>
+                        </div>
+                      </div>
+                      <label class="na-line">Brilho<input type="range" min="0" max="100" value="68" id="na-glow" aria-label="Brilho ambiente"></label>
+                      <label class="na-line">Tamanho<input type="range" min="75" max="120" value="100" id="na-size" aria-label="Tamanho do rosto"></label>
+                      <label class="na-line na-effect">Fundo translúcido<input id="na-wall" role="switch" type="checkbox" checked></label>
+                      <div class="na-line na-tints na-tints-bg" role="group" aria-label="Cor da luz">
+                        <span>Cor da luz</span>
+                        <div class="na-colors">
+                          <button type="button" data-tint="#f384ac" aria-label="Rosa" aria-pressed="true"></button>
+                          <button type="button" data-tint="#9c83ff" aria-label="Lilás" aria-pressed="false"></button>
+                          <button type="button" data-tint="#277aff" aria-label="Azul" aria-pressed="false"></button>
+                          <button type="button" data-tint="#39bfae" aria-label="Menta" aria-pressed="false"></button>
+                          <button type="button" data-tint="#eea450" aria-label="Dourado" aria-pressed="false"></button>
+                          <label class="na-custom tint-custom-wrap"><input type="color" class="tint-color-input" aria-label="Cor personalizada da luz" value="#f384ac"></label>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Seletor interno de assistente (.na-welcome) -->
+              <div class="na-welcome" hidden>
+                <div class="na-dialog" role="dialog" aria-modal="true" aria-labelledby="nix-greeting" aria-describedby="nix-intro">
+                  <button type="button" data-go="cancel" aria-label="Cancelar troca">
+                    <svg data-lucide="x" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+                  </button>
+                  <div class="na-intro">
+                    <div class="na-logo" aria-label="NIX">
+                      <svg data-lucide="sparkle" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/></svg>
+                      <b>NIX</b>
+                      <svg data-lucide="sparkles" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"/><path d="M20 2v4"/><path d="M22 4h-4"/></svg>
+                    </div>
+                    <h3 id="nix-greeting">Seu assistente</h3>
+                    <p id="nix-intro">Escolha seu assistente. Cada um tem seu visual, cores e jeito de conversar.</p>
+                  </div>
+                  <div class="na-pair" role="group" aria-label="Escolha seu assistente">
+                    <button type="button" data-persona="amber" aria-pressed="true">
+                      <span class="na-tick"><svg data-lucide="check" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="na-mini" aria-hidden="true"><span></span><span></span><em></em></span>
+                      <strong>Amber</strong><small>Doce e divertida</small>
+                    </button>
+                    <button type="button" data-persona="ai" aria-pressed="false">
+                      <span class="na-tick"><svg data-lucide="check" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+                      <span class="na-mini" aria-hidden="true"><span></span><span></span><em></em></span>
+                      <strong>NIX.AI</strong><small>Clássico lilás</small>
+                    </button>
+                  </div>
+                  <div class="na-start">
+                    <button type="button" data-go="begin">
+                      <span aria-live="polite">Continuar com a Amber</span>
+                      <svg data-lucide="arrow-right" aria-hidden="true" class="lucide" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                    <p>Dá pra trocar depois em Configurações.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="na-gesture" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-  </details>
+  </div>
 </section>
-</main><footer><div class="wrap footer-inner">
-<p data-text="credit">Developed in Brazil 🇧🇷 by Maicon.</p>
-<div>
-<a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop" data-text="githubFooter">GitHub</a>
-<a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/issues/new/choose" data-text="feedback">Feedback</a>
-<a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/CHANGELOG.md" data-text="feedbackCenter">Feedback Center</a>
-<a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/PRIVACY.md" data-text="privacy">Privacy</a>
-<a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/LICENSE" data-text="license">GPL-3.0 License</a>
-</div>
-</div></footer>
-<script type="module" src="./site.js"></script></body></html>
+
+<!-- 3. EXPRESSION STUDIO — GALERIA INTERATIVA COM OS MOTORES FACIAIS OFICIAIS -->
+<section class="band band-glow-purple" id="expression-studio" aria-labelledby="studio-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><svg class="icon"><use href="#spark"/></svg><span data-text="studioEyebrow">Motores faciais oficiais no navegador</span></div>
+      <h2 id="studio-heading" data-text="studioTitle">Expression Studio</h2>
+      <p data-text="studioLead">Todas as expressões e reações abaixo são renderizadas em tempo real pelos próprios módulos dos aplicativos (amber-expressions.mjs, amber-art.mjs e NixOrganicFace) — sem recriações, GIFs ou vídeos. Passe o mouse, clique ou toque em qualquer cartão.</p>
+    </div>
+
+    <!-- Bancada interativa ao vivo da Micro-IA embutida (< 15 KB, 100% local) -->
+    <div class="micro-live-box">
+      <div class="micro-stage-pair" aria-label="Prévia ao vivo do NIX e da Amber">
+        <div class="micro-face-tile is-nix">
+          <canvas id="studio-live-nix" width="320" height="220" role="img" aria-label="Rosto oficial do NIX"></canvas>
+          <span>NIX</span>
+        </div>
+        <div class="micro-face-tile is-amber">
+          <canvas id="studio-live-amber" width="320" height="220" role="img" aria-label="Rosto oficial da Amber"></canvas>
+          <span>Amber</span>
+        </div>
+      </div>
+      <div class="micro-controls">
+        <h3 data-text="microTitle">Teste a Micro-IA embutida ao vivo</h3>
+        <p class="micro-lead" data-text="microLead">O mesmo classificador local (&lt; 15 KB, &lt; 1 ms) que roda offline dentro do aplicativo:</p>
+        <div class="micro-input-row">
+          <input id="micro-ai-input" type="text" maxlength="160" autocomplete="off" placeholder='Digite uma frase (ex.: "achei um bug", "arquivo de 120 GB", "tive uma ideia")…' data-placeholder="microPlaceholder" aria-label="Frase para testar a Micro-IA">
+          <button type="button" class="pill glass" id="micro-ai-reset" data-text="microReset">Neutro</button>
+        </div>
+        <div class="micro-samples" id="micro-ai-samples" role="group" aria-label="Exemplos rápidos"></div>
+        <p class="micro-output" id="micro-ai-output" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <!-- Filtros oficiais por categoria -->
+    <div class="studio-filters" role="group" aria-label="Categorias de expressões">
+      <button type="button" class="filter-btn is-selected" data-studio-filter="expressions" aria-pressed="true"><span data-text="filterExpressions">Expressões Oficiais</span><span class="filter-count">10</span></button>
+      <button type="button" class="filter-btn" data-studio-filter="reactions" aria-pressed="false"><span data-text="filterReactions">Reações Micro-IA</span><span class="filter-count">14</span></button>
+      <button type="button" class="filter-btn" data-studio-filter="organic" aria-pressed="false"><span data-text="filterOrganic">Organic Face &amp; Sono</span><span class="filter-count">10</span></button>
+      <button type="button" class="filter-btn" data-studio-filter="all" aria-pressed="false"><span data-text="filterAll">Todas</span><span class="filter-count">34</span></button>
+    </div>
+
+    <!-- Grade de cartões gerada dinamicamente com instâncias independentes -->
+    <div class="studio-grid" id="studio-grid"></div>
+  </div>
+</section>
+
+<!-- 4. INTELIGÊNCIA ARTIFICIAL LOCAL -->
+<section class="band band-dark" id="ia-local" aria-labelledby="local-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><svg class="icon"><use href="#cpu"/></svg><span data-text="localEyebrow">Arquitetura local-first</span></div>
+      <h2 id="local-heading" data-text="localTitle">Inteligência artificial local</h2>
+      <p data-text="localLead">Rode modelos GGUF diretamente no seu dispositivo — sem conta obrigatória, sem mensalidade e sem depender da nuvem para conversar.</p>
+    </div>
+
+    <div class="cards-grid">
+      <article class="glass-card">
+        <div class="card-icon"><svg class="icon"><use href="#cpu"/></svg></div>
+        <h3 data-text="localCard1Title">Modelos GGUF &amp; llama.cpp</h3>
+        <p data-text="localCard1Text">Inferência local via CPU ou aceleração por GPU Vulkan no Windows e NPU Qualcomm Hexagon HTP v73 / CPU ARM64 no Android.</p>
+      </article>
+      <article class="glass-card">
+        <div class="card-icon is-gold"><svg class="icon"><use href="#spark"/></svg></div>
+        <h3 data-text="localCard2Title">Micro-IA Facial Embutida</h3>
+        <p data-text="localCard2Text">Classificador neural leve (&lt; 15 KB, &lt; 1 ms, zero downloads) que reage em tempo real a buscas, código, erros, arquivos grandes e carinho.</p>
+      </article>
+      <article class="glass-card">
+        <div class="card-icon is-rose"><svg class="icon"><use href="#audio-wave"/></svg></div>
+        <h3 data-text="localCard3Title">Voz, Visão e Presença</h3>
+        <p data-text="localCard3Text">No aplicativo Android NIX.AI v1.20.0, converse por texto e voz offline, use visão local, miniagenda e integrações opcionais.</p>
+      </article>
+      <article class="glass-card">
+        <div class="card-icon"><svg class="icon"><use href="#shield"/></svg></div>
+        <h3 data-text="localCard4Title">Código Aberto Verificável</h3>
+        <p data-text="localCard4Text">Distribuído sob licença GNU GPL-3.0 com código-fonte público, hashes SHA-256 de verificação e transparência total.</p>
+      </article>
+    </div>
+
+    <div class="app-gallery">
+      <details>
+        <summary data-text="galleryScreenshots">Capturas reais do aplicativo</summary>
+        <div class="media-grid">
+          <figure><img src="./assets/awake.webp" width="1200" height="560" loading="lazy" decoding="async" alt="Tela principal do NIX no Android"><figcaption data-text="capAwake">Tela principal (Android)</figcaption></figure>
+          <figure><img src="./assets/chat.webp" width="1200" height="560" loading="lazy" decoding="async" alt="NIX com chat lateral aberto"><figcaption data-text="capChat">Chat lateral</figcaption></figure>
+          <figure><img src="./assets/menu.webp" width="1200" height="560" loading="lazy" decoding="async" alt="Menu rápido do NIX"><figcaption data-text="capMenu">Menu rápido</figcaption></figure>
+          <figure><img src="./assets/rest.webp" width="1200" height="560" loading="lazy" decoding="async" alt="NIX descansando no Sleeping Mode"><figcaption data-text="capRest">Modo de descanso (Sleeping Mode)</figcaption></figure>
+        </div>
+      </details>
+      <details>
+        <summary data-text="galleryArtwork">Artes oficiais</summary>
+        <div class="media-grid">
+          <figure><img src="./assets/ambient.webp" width="1200" height="675" loading="lazy" decoding="async" alt="Ilustração oficial Ambient Glow"><figcaption data-text="capAmbient">Ilustração Ambient Glow</figcaption></figure>
+          <figure><img src="./assets/app-icon.webp" width="700" height="700" loading="lazy" decoding="async" alt="Ícone oficial do NIX.AI"><figcaption data-text="capIcon">Ícone oficial</figcaption></figure>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 5. NIX CODE -->
+<section class="band band-glow-amber" id="nix-code" aria-labelledby="code-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><svg class="icon"><use href="#terminal"/></svg><span data-text="codeEyebrow">Ambiente Windows x64</span></div>
+      <h2 id="code-heading" data-text="codeTitle">NIX Code</h2>
+      <p data-text="codeLead">Módulo de desenvolvimento integrado à edição Windows do NIX Amber, criado para trabalhar no seu workspace local com controle claro de permissões.</p>
+    </div>
+
+    <div class="cards-grid three">
+      <article class="glass-card">
+        <div class="card-icon"><svg class="icon"><use href="#terminal"/></svg></div>
+        <h3 data-text="codeItem1Title">Workspace, Git, PowerShell e WSL</h3>
+        <p data-text="codeItem1Text">Opera exclusivamente nas pastas autorizadas por você, com suporte a terminal, inspeção de alterações e modelos locais GGUF.</p>
+      </article>
+      <article class="glass-card">
+        <div class="card-icon is-gold"><svg class="icon"><use href="#shield"/></svg></div>
+        <h3 data-text="codeItem2Title">Perfis granulares de permissão</h3>
+        <p data-text="codeItem2Text">Escolha entre Somente leitura, Assistido, Autônomo no workspace ou Avançado. Nada sai do computador sem consentimento explícito.</p>
+      </article>
+      <article class="glass-card">
+        <div class="card-icon is-rose"><svg class="icon"><use href="#windows"/></svg></div>
+        <h3 data-text="codeItem3Title">Disponível na Microsoft Store</h3>
+        <p data-text="codeItem3Text">Integrado oficialmente ao Nix Amber BETA para Windows 10 e 11 x64 na Microsoft Store (NIX LABS), gratuito e sob licença GNU GPL-3.0.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 6. PRIVACIDADE E FUNCIONAMENTO OFFLINE -->
+<section class="band band-deep" id="privacidade" aria-labelledby="priv-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><svg class="icon"><use href="#shield"/></svg><span data-text="privacyEyebrow">Privacidade em primeiro lugar</span></div>
+      <h2 id="priv-heading" data-text="privacyTitle">Privacidade e funcionamento offline</h2>
+      <p data-text="privacyLead">Projetado para funcionar offline desde o primeiro segundo. Sem login obrigatório, sem telemetria oculta e sem coleta silenciosa de conversas.</p>
+    </div>
+
+    <div class="cards-grid three">
+      <article class="glass-card">
+        <h3 data-text="priv1Title">Zero telemetria oculta</h3>
+        <p data-text="priv1Text">Suas conversas, arquivos e memórias de projeto ficam armazenados apenas no seu aparelho.</p>
+      </article>
+      <article class="glass-card">
+        <h3 data-text="priv2Title">Nuvem 100% opcional</h3>
+        <p data-text="priv2Text">Provedores opcionais (como Gemini ou pesquisa na web) começam desativados e exigem configuração ou aprovação explícita.</p>
+      </article>
+      <article class="glass-card">
+        <h3 data-text="priv3Title">Credenciais protegidas</h3>
+        <p data-text="priv3Text">Chaves de API opcionais no Windows usam proteção criptográfica nativa (DPAPI) e nunca são embutidas nos instaladores.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7. DOWNLOADS — RELEASES VERIFICADAS NO GITHUB -->
+<section class="band band-glow-purple" id="downloads" aria-labelledby="dl-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><svg class="icon"><use href="#download"/></svg><span data-text="dlEyebrow">Lojas e releases verificadas</span></div>
+      <h2 id="dl-heading" data-text="dlTitle">Downloads</h2>
+      <p data-text="dlLead">Baixe o Nix Amber BETA diretamente na Microsoft Store para Windows ou as edições oficiais para Android no GitHub Releases.</p>
+    </div>
+
+    <div class="dl-group">
+      <span class="dl-badge is-store" data-text="dlStoreBadge">Windows 10 / 11 · Microsoft Store Oficial</span>
+      <article class="glass-card dl-card dl-featured">
+        <div>
+          <h3 data-text="dlMsStoreTitle">Nix Amber BETA — Microsoft Store Edition (Windows x64)</h3>
+          <p data-text="dlMsStoreText">Aplicativo oficial publicado pela NIX LABS na Microsoft Store. Inclui NIX e Amber com motores faciais oficiais, Micro-IA embutida, recomendador de modelos GGUF por hardware (CPU e GPU Vulkan) e módulo NIX Code integrado.</p>
+        </div>
+        <div class="dl-featured-foot">
+          <small class="dl-size" data-text="dlMsStoreMeta">Windows 10 / 11 (x64) · Gratuito · Atualizações pela Microsoft Store · GNU GPL-3.0</small>
+          <div class="dl-actions">
+            <a class="pill primary" id="ms-store" href="https://apps.microsoft.com/detail/9nkkg6bsmd4k" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#windows"/></svg><span data-text="dlMsStoreBtn">Baixar na Microsoft Store</span></a>
+            <a class="pill glass" href="./privacy/index.html" data-text="dlMsStorePrivacy">Política de Privacidade</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="dl-group">
+      <span class="dl-badge" data-text="dlStableBadge">Android ARM64 · Lançamento Principal (Public Beta)</span>
+      <div class="cards-grid">
+        <article class="glass-card dl-card">
+          <div>
+            <h3 data-text="dlNpuTitle">NIX.AI · Edição NPU (Android)</h3>
+            <p data-text="dlNpuText">Dispositivos Android ARM64 com Qualcomm Hexagon HTP v73 (ex.: Snapdragon 8 Gen 2).</p>
+          </div>
+          <div>
+            <small class="dl-size" id="npu-size">698 MB</small>
+            <div class="dl-actions">
+              <a class="pill primary" id="npu" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-NPU-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg><span data-text="dlBtn">Baixar</span></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card dl-card">
+          <div>
+            <h3 data-text="dlUnivTitle">NIX.AI · Edição Universal (Android)</h3>
+            <p data-text="dlUnivText">Demais aparelhos Android ARM64 (Exynos, MediaTek, Tensor e outros Snapdragon) com inferência por CPU.</p>
+          </div>
+          <div>
+            <small class="dl-size" id="universal-size">742 MB</small>
+            <div class="dl-actions">
+              <a class="pill primary" id="universal" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-Universal-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg><span data-text="dlBtn">Baixar</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+      <p class="dl-meta">
+        <span data-text="dlFootnote">Android ARM64 · Beta pública. Confira a compatibilidade e os hashes SHA-256 nas notas oficiais.</span><br>
+        <strong id="release-info">v1.20.0 · Build 58 · 10 de dez. de 2026</strong><br>
+        <a id="notes" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/tag/v1.20.0" target="_blank" rel="noopener noreferrer" data-text="dlNotes">Notas da versão</a> ·
+        <a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/latest" target="_blank" rel="noopener noreferrer" data-text="dlLatest">Última release</a> ·
+        <a id="compatibility" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/COMPATIBILITY.md" target="_blank" rel="noopener noreferrer" data-text="dlCompat">Guia de compatibilidade</a>
+      </p>
+    </div>
+
+    <div class="dl-group">
+      <span class="dl-badge is-preview" data-text="dlPreviewBadge">Pré-release · Versão de teste</span>
+      <div class="cards-grid">
+        <article class="glass-card dl-card">
+          <div>
+            <h3 data-text="dlBeta21Title">NIX &amp; Amber 1.21.0 Beta 1 (Android)</h3>
+            <p data-text="dlBeta21Text">APK unificado de teste com NIX e Amber no mesmo aplicativo. Pode ser instalado ao lado da v1.20.0 com dados separados.</p>
+          </div>
+          <div>
+            <small class="dl-size">522 MB · v1.21.0-beta.1</small>
+            <div class="dl-actions">
+              <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.21.0-beta.1/NIX-Amber-1.21.0-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg><span data-text="dlBtn">Baixar</span></a>
+              <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/tag/v1.21.0-beta.1" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="glass-card dl-card">
+          <div>
+            <h3 data-text="dlWinTitle">NIX Amber Windows Preview (x64)</h3>
+            <p data-text="dlWinText">Prévia experimental para Windows x64 com instalador Setup ou pacote portátil ZIP e motor Organic Face.</p>
+          </div>
+          <div>
+            <small class="dl-size">121 MB Setup · 206 MB Portable · amber-windows-ce73a25</small>
+            <div class="dl-actions">
+              <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/amber-windows-ce73a25/NIX-Amber-Setup-x64.exe" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg><span data-text="dlWinSetup">Instalador x64 (.exe)</span></a>
+              <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/amber-windows-ce73a25/NIX-Amber-Portable-Windows-x64.zip" target="_blank" rel="noopener noreferrer"><span data-text="dlWinPortable">Portátil (.zip)</span></a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8. PERGUNTAS FREQUENTES -->
+<section id="duvidas" aria-labelledby="faq">
+  <div class="faq-inner">
+    <h2 id="faq" data-text="faqTitle">Perguntas frequentes</h2>
+    <details>
+      <summary>Posso trocar entre o NIX e a Amber?</summary>
+      <p>Sim. Os dois vivem no mesmo ecossistema: no NIX Amber para Windows e na pré-release Android 1.21.0 Beta 1, basta tocar no seletor de modo no topo da tela para alternar entre o NIX e a Amber mantendo contextos separados.</p>
+    </details>
+    <details>
+      <summary>Os rostos deste site são os mesmos dos aplicativos oficiais?</summary>
+      <p>Sim. Tanto o Hero quanto o Expression Studio executam diretamente os módulos oficiais dos aplicativos (amber-expressions.mjs, amber-art.mjs, amber-hand.mjs, amber-micro-ai.mjs e NixOrganicFace) compilados da branch confirmada feature/microsoft-store-edition, sem imitações nem vídeos.</p>
+    </details>
+    <details>
+      <summary>Preciso de internet para conversar?</summary>
+      <p>Não para modelos locais. Depois de importar ou baixar um modelo GGUF compatível, você conversa 100% offline. A Micro-IA facial embutida também funciona offline desde o primeiro segundo. Internet é necessária apenas para downloads de modelos, pesquisa na web ou provedores opcionais em nuvem.</p>
+    </details>
+    <details>
+      <summary>Como baixar no Windows?</summary>
+      <p>O Nix Amber BETA (publicado pela NIX LABS) está disponível gratuitamente na Microsoft Store oficial para Windows 10 e Windows 11 (x64) com atualizações automáticas. Quem preferir também encontra os pacotes standalone/portátil nas prévias do GitHub Releases.</p>
+    </details>
+    <details>
+      <summary>Qual versão Android devo instalar?</summary>
+      <p>No lançamento principal v1.20.0, escolha a Edição NPU se o aparelho tiver Qualcomm Hexagon HTP v73 (como Galaxy S23 Ultra / Snapdragon 8 Gen 2) ou a Edição Universal para todos os demais Android ARM64. Já a pré-release 1.21.0 Beta 1 reúne tudo em um único APK de teste que instala ao lado da v1.20.0.</p>
+    </details>
+    <details>
+      <summary>O aplicativo envia minhas conversas para a nuvem?</summary>
+      <p>Não por padrão. O NIX.AI e o NIX Amber são local-first e não coletam telemetria oculta. Provedores opcionais em nuvem (como Google Gemini) só são usados se você cadastrar sua própria chave ou convite e selecioná-los explicitamente.</p>
+    </details>
+  </div>
+</section>
+
+<!-- 9. GITHUB, DOCUMENTAÇÃO E COMUNIDADE -->
+<section class="band band-dark" id="comunidade" aria-labelledby="comm-heading">
+  <div class="container">
+    <div class="section-head">
+      <div class="eyebrow"><svg class="icon"><use href="#github"/></svg><span data-text="commEyebrow">Ecossistema aberto</span></div>
+      <h2 id="comm-heading" data-text="commTitle">GitHub, documentação e comunidade</h2>
+      <p data-text="commLead">Explore o código-fonte, acompanhe as branches oficiais, reporte bugs ou contribua com a evolução do NIX e da Amber.</p>
+    </div>
+
+    <div class="links-grid">
+      <a class="link-tile" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop" target="_blank" rel="noopener noreferrer"><span>Repositório Oficial NIX.AI</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/tree/feature/microsoft-store-edition" target="_blank" rel="noopener noreferrer"><span>Motores Faciais (Store Edition)</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases" target="_blank" rel="noopener noreferrer"><span>GitHub Releases</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/issues/new/choose" target="_blank" rel="noopener noreferrer"><span>Feedback &amp; Issues</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/CHANGELOG.md" target="_blank" rel="noopener noreferrer"><span>Changelog</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/feature/microsoft-store-edition/docs/windows/README.md" target="_blank" rel="noopener noreferrer"><span>Documentação NIX Code</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="./LICENSE.txt" target="_blank" rel="noopener"><span>Licença GNU GPL-3.0</span><svg class="icon"><use href="#external"/></svg></a>
+      <a class="link-tile" href="./fonts/OFL.txt" target="_blank" rel="noopener"><span>Licença Fredoka (SIL OFL 1.1)</span><svg class="icon"><use href="#external"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- 10. POLÍTICA DE PRIVACIDADE -->
+<section class="band band-deep" id="politica-privacidade" aria-labelledby="pol-heading">
+  <div class="container">
+    <div class="eyebrow"><svg class="icon"><use href="#shield"/></svg><span data-text="polEyebrow">Transparência e licenças</span></div>
+    <h2 id="pol-heading" style="margin:10px 0 22px" data-text="polTitle">Política de privacidade</h2>
+    <div class="privacy-box">
+      <p data-text="polText">A política de privacidade oficial bilíngue (PT-BR / EN-US) do NIX.AI e do Nix Amber BETA (NIX LABS) detalha exatamente o que fica armazenado localmente, como funcionam conexões opcionais e seus direitos de controle de dados.</p>
+      <div class="privacy-actions">
+        <a class="pill primary" href="./privacy/index.html" data-text="polBtnLocal">Ler Política de Privacidade completa</a>
+        <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/blob/v1.20.0/PRIVACY.md" target="_blank" rel="noopener noreferrer" data-text="polBtnGithub">Ver PRIVACY.md no GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="footer-meta">
+    <div class="footer-brand">
+      <a href="#inicio" class="logo" style="justify-content:flex-start"><svg><use href="#mark"/></svg><span class="brand-name"><span class="brand-nix">NIX</span> <span class="brand-and">&amp;</span> <span class="brand-amber">Amber</span></span></a>
+      <span class="publisher-badge" title="Publicador oficial na Microsoft Store">NIX LABS</span>
+    </div>
+    <p class="footer-credit" data-text="credit">© NIX LABS · Desenvolvido no Brasil por Maicon · Publicador oficial na Microsoft Store · Derivado do Super-LOOI sob licença GNU GPL-3.0 · Tipografia Fredoka (SIL OFL 1.1).</p>
+  </div>
+  <div class="footer-links">
+    <a href="https://apps.microsoft.com/detail/9nkkg6bsmd4k" target="_blank" rel="noopener noreferrer">Microsoft Store ↗</a>
+    <a href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    <a href="./privacy/index.html">Privacidade</a>
+    <a href="./LICENSE.txt">GPL-3.0</a>
+    <a href="./fonts/OFL.txt">Fredoka OFL</a>
+  </div>
+</footer>
+
+<!-- Modal rápido de Download (reaproveitado de NIX-Amber-Site.html com links verificados) -->
+<dialog id="get">
+  <div class="modal">
+    <button type="button" class="close" aria-label="Fechar"><svg class="icon"><use href="#close"/></svg></button>
+    <svg class="symbol"><use href="#mark"/></svg>
+    <h2 data-text="modalTitle">Leve a dupla com você</h2>
+    <p data-text="modalDesc">Escolha o lançamento principal estável para Android ou teste as prévias públicas oficiais no GitHub.</p>
+    <div class="modal-btns">
+      <a class="pill primary" href="https://apps.microsoft.com/detail/9nkkg6bsmd4k" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#windows"/></svg><span data-text="modalStoreBtn">Windows · Microsoft Store (Nix Amber BETA)</span></a>
+      <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-Universal-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg>Android v1.20.0 Universal · 742 MB</a>
+      <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.20.0/NIX-AI-1.20.0-NPU-arm64.apk" target="_blank" rel="noopener noreferrer"><svg class="icon"><use href="#download"/></svg>Android v1.20.0 NPU · 698 MB</a>
+      <a class="pill glass" href="https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop/releases/download/v1.21.0-beta.1/NIX-Amber-1.21.0-arm64.apk" target="_blank" rel="noopener noreferrer">Android Pré-release 1.21.0 Beta 1 · 522 MB</a>
+    </div>
+    <p class="fine" data-text="modalFine">Todos os arquivos oficiais são hospedados diretamente no GitHub Releases com verificação SHA-256.</p>
+    <a class="text-link" href="#downloads" id="modal-all-downloads">Ver todas as plataformas e Windows Preview ↓</a>
+  </div>
+</dialog>
+
+<script type="module" src="./js/site.mjs"></script>
+</body>
+</html>

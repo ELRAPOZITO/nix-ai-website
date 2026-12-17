@@ -1,0 +1,31 @@
+{
+  "repository": "https://github.com/ELRAPOZITO/NIX.AI-um-companheiro-para-seu-desktop",
+  "localSource": "C:\\Projects\\NIX-Amber",
+  "branch": "feature/microsoft-store-edition",
+  "commit": "778f683bb01962e60af82c8c08434d341433dbf8",
+  "androidMirrorOrigin": {
+    "branch": "nix/1.20.0-cool-charm-v2",
+    "commit": "44ba10834149dbfa465e870ad017d32bfd5c1125"
+  },
+  "license": "GNU GPL-3.0",
+  "fontLicense": "SIL Open Font License 1.1 (Fredoka)",
+  "electronModules": [
+    "amber-expressions.mjs",
+    "amber-art.mjs",
+    "amber-face.mjs",
+    "amber-hand.mjs",
+    "amber-micro-ai.mjs"
+  ],
+  "faceModules": [
+    "activity-face.mjs",
+    "face.mjs",
+    "android/nix-contextual-expressions.mjs",
+    "android/nix-inactivity-controller.mjs",
+    "android/nix-kawaii-gesture.mjs",
+    "android/nix-organic-face-physics.mjs",
+    "android/nix-unified-face-identity.mjs",
+    "android/ui/NixCoolHandDrawing.mjs",
+    "android/ui/NixKawaiiDrawing.mjs",
+    "android/ui/NixOrganicFace.mjs"
+  ]
+}
