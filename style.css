@@ -20,6 +20,27 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{background:#08081a;scroll-behavior:smooth}
+@supports not selector(::-webkit-scrollbar){
+  html{scrollbar-width:thin;scrollbar-color:#ceaef6 #08081a}
+}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-button{display:none;width:0;height:0}
+::-webkit-scrollbar-track{background:#08081a;border-left:1px solid #c6b5ff1a}
+::-webkit-scrollbar-thumb{
+  background:linear-gradient(180deg,#ead8fc 0%,#ceaef6 46%,#ffadc7 100%);
+  border-radius:999px;
+  border:2.5px solid #08081a;
+  min-height:48px;
+}
+::-webkit-scrollbar-thumb:hover{
+  background:linear-gradient(180deg,#f9f2ff 0%,#dec4fa 46%,#ffc6da 100%);
+  border-width:1.5px;
+}
+::-webkit-scrollbar-thumb:active{
+  background:linear-gradient(180deg,#ffffff 0%,#e7d4ff 46%,#ffd4e4 100%);
+  border-width:1.5px;
+}
+::-webkit-scrollbar-corner{background:#08081a}
 body{margin:0;color:var(--ink);font-family:"Segoe UI",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body:has(dialog[open]){overflow:hidden}
 a,button,summary{color:inherit;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
