@@ -12,6 +12,7 @@ import { editionUrl, fallback, notesUrl, refreshRelease } from '../release.js';
 import { mountHero } from './hero.mjs';
 import { mountDuoPhone } from './duo-phone.mjs';
 import { mountExpressionStudio } from './studio.mjs';
+import { mountCustomCursor } from './cursor.mjs';
 
 const STRINGS = {
   'pt-BR': {
@@ -313,6 +314,7 @@ function drawRelease() {
 
 const hero = mountHero();
 const studio = mountExpressionStudio({ getLocale: () => language });
+const cursor = mountCustomCursor();
 let duoPhone = null;
 
 function applyLocale() {
@@ -444,5 +446,6 @@ window.__NIX_SITE__ = {
   hero,
   duoPhone,
   studio,
+  cursor,
   getLocale: () => language,
 };
