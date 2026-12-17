@@ -354,7 +354,14 @@ details p{padding:0 36px 26px 0;font-size:16.5px}
 .privacy-actions .pill{height:46px;font-size:14.5px;padding:0 20px}
 
 footer{border-top:1px solid #efebff17;padding:34px var(--pad);background:#070716;flex-wrap:wrap;gap:18px;justify-content:space-between}
-.footer-meta{display:grid;gap:6px}
+.footer-meta{display:grid;gap:8px}
+.footer-brand{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.publisher-badge{
+  display:inline-flex;align-items:center;
+  padding:4px 12px;border-radius:999px;
+  font:700 12px/1 var(--font);letter-spacing:.1em;text-transform:uppercase;
+  color:#ede5ff;background:#c6b5ff1f;border:1px solid #d5c4ff4d;
+}
 .footer-credit{font-size:13.5px;color:#b2accf;line-height:1.5}
 .footer-links{display:flex;flex-wrap:wrap;gap:18px;font-size:14.5px;color:#deddf2}
 
