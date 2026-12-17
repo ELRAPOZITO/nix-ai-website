@@ -13,6 +13,7 @@ import { mountHero } from './hero.mjs';
 import { mountDuoPhone } from './duo-phone.mjs';
 import { mountExpressionStudio } from './studio.mjs';
 import { mountCustomCursor } from './cursor.mjs';
+import { mountOverlayScrollbar } from './scrollbar.mjs';
 
 const STRINGS = {
   'pt-BR': {
@@ -315,6 +316,7 @@ function drawRelease() {
 const hero = mountHero();
 const studio = mountExpressionStudio({ getLocale: () => language });
 const cursor = mountCustomCursor();
+const scrollbar = mountOverlayScrollbar();
 let duoPhone = null;
 
 function applyLocale() {
@@ -447,5 +449,6 @@ window.__NIX_SITE__ = {
   duoPhone,
   studio,
   cursor,
+  scrollbar,
   getLocale: () => language,
 };
